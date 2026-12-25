@@ -104,34 +104,6 @@ int libfwevt_xml_tag_initialize(
 
 		return( -1 );
 	}
-	if( libcdata_array_initialize(
-	     &( internal_xml_tag->attributes_array ),
-	     0,
-	     error ) != 1 )
-	{
-		libcerror_error_set(
-		 error,
-		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-		 LIBCERROR_RUNTIME_ERROR_INITIALIZE_FAILED,
-		 "%s: unable to create attributes array.",
-		 function );
-
-		goto on_error;
-	}
-	if( libcdata_array_initialize(
-	     &( internal_xml_tag->elements_array ),
-	     0,
-	     error ) != 1 )
-	{
-		libcerror_error_set(
-		 error,
-		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-		 LIBCERROR_RUNTIME_ERROR_INITIALIZE_FAILED,
-		 "%s: unable to create elements array.",
-		 function );
-
-		goto on_error;
-	}
 	*xml_tag = (libfwevt_xml_tag_t *) internal_xml_tag;
 
 	return( 1 );
@@ -139,13 +111,6 @@ int libfwevt_xml_tag_initialize(
 on_error:
 	if( internal_xml_tag != NULL )
 	{
-		if( internal_xml_tag->attributes_array != NULL )
-		{
-			libcdata_array_free(
-			 &( internal_xml_tag->attributes_array ),
-			 NULL,
-			 NULL );
-		}
 		memory_free(
 		 internal_xml_tag );
 	}
@@ -202,33 +167,39 @@ int libfwevt_internal_xml_tag_free(
 	}
 	if( *internal_xml_tag != NULL )
 	{
-		if( libcdata_array_free(
-		     &( ( *internal_xml_tag )->elements_array ),
-		     (int (*)(intptr_t **, libcerror_error_t **)) &libfwevt_internal_xml_tag_free,
-		     error ) != 1 )
+		if( ( *internal_xml_tag )->elements_array != NULL )
 		{
-			libcerror_error_set(
-			 error,
-			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-			 LIBCERROR_RUNTIME_ERROR_FINALIZE_FAILED,
-			 "%s: unable to free elements array.",
-			 function );
+			if( libcdata_array_free(
+			     &( ( *internal_xml_tag )->elements_array ),
+			     (int (*)(intptr_t **, libcerror_error_t **)) &libfwevt_internal_xml_tag_free,
+			     error ) != 1 )
+			{
+				libcerror_error_set(
+				 error,
+				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+				 LIBCERROR_RUNTIME_ERROR_FINALIZE_FAILED,
+				 "%s: unable to free elements array.",
+				 function );
 
-			result = -1;
+				result = -1;
+			}
 		}
-		if( libcdata_array_free(
-		     &( ( *internal_xml_tag )->attributes_array ),
-		     (int (*)(intptr_t **, libcerror_error_t **)) &libfwevt_internal_xml_tag_free,
-		     error ) != 1 )
+		if( ( *internal_xml_tag )->attributes_array != NULL )
 		{
-			libcerror_error_set(
-			 error,
-			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-			 LIBCERROR_RUNTIME_ERROR_FINALIZE_FAILED,
-			 "%s: unable to free attributes array.",
-			 function );
+			if( libcdata_array_free(
+			     &( ( *internal_xml_tag )->attributes_array ),
+			     (int (*)(intptr_t **, libcerror_error_t **)) &libfwevt_internal_xml_tag_free,
+			     error ) != 1 )
+			{
+				libcerror_error_set(
+				 error,
+				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+				 LIBCERROR_RUNTIME_ERROR_FINALIZE_FAILED,
+				 "%s: unable to free attributes array.",
+				 function );
 
-			result = -1;
+				result = -1;
+			}
 		}
 		if( ( *internal_xml_tag )->value != NULL )
 		{
@@ -259,6 +230,112 @@ int libfwevt_internal_xml_tag_free(
 	return( result );
 }
 
+/* Retrieves the number of attributes
+ * Returns 1 if successful or -1 on error
+ */
+int libfwevt_internal_xml_tag_get_number_of_attributes(
+     libfwevt_internal_xml_tag_t *internal_xml_tag,
+     int *number_of_attributes,
+     libcerror_error_t **error )
+{
+	static char *function = "libfwevt_internal_xml_tag_get_number_of_attributes";
+
+	if( internal_xml_tag == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid XML tag.",
+		 function );
+
+		return( -1 );
+	}
+	if( number_of_attributes == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid number of attributes.",
+		 function );
+
+		return( -1 );
+	}
+	if( internal_xml_tag->attributes_array == NULL )
+	{
+		*number_of_attributes = 0;
+	}
+	else if( libcdata_array_get_number_of_entries(
+	          internal_xml_tag->attributes_array,
+	          number_of_attributes,
+	          error ) != 1 )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
+		 "%s: unable to retrieve number of entries from attributes array.",
+		 function );
+
+		return( -1 );
+	}
+	return( 1 );
+}
+
+/* Retrieves the number of elements
+ * Returns 1 if successful or -1 on error
+ */
+int libfwevt_internal_xml_tag_get_number_of_elements(
+     libfwevt_internal_xml_tag_t *internal_xml_tag,
+     int *number_of_elements,
+     libcerror_error_t **error )
+{
+	static char *function = "libfwevt_internal_xml_tag_get_number_of_elements";
+
+	if( internal_xml_tag == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid XML tag.",
+		 function );
+
+		return( -1 );
+	}
+	if( number_of_elements == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid number of elements.",
+		 function );
+
+		return( -1 );
+	}
+	if( internal_xml_tag->elements_array == NULL )
+	{
+		*number_of_elements = 0;
+	}
+	else if( libcdata_array_get_number_of_entries(
+	          internal_xml_tag->elements_array,
+	          number_of_elements,
+	          error ) != 1 )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
+		 "%s: unable to retrieve number of entries from elements array.",
+		 function );
+
+		return( -1 );
+	}
+	return( 1 );
+}
+
 /* Appends an attribute
  * Returns 1 if successful or -1 on error
  */
@@ -284,6 +361,25 @@ int libfwevt_xml_tag_append_attribute(
 	}
 	internal_xml_tag = (libfwevt_internal_xml_tag_t *) xml_tag;
 
+	/* Most XML tags have no attributes hence the array is created on demand
+	 */
+	if( internal_xml_tag->attributes_array == NULL )
+	{
+		if( libcdata_array_initialize(
+		     &( internal_xml_tag->attributes_array ),
+		     0,
+		     error ) != 1 )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+			 LIBCERROR_RUNTIME_ERROR_INITIALIZE_FAILED,
+			 "%s: unable to create attributes array.",
+			 function );
+
+			return( -1 );
+		}
+	}
 	if( libcdata_array_append_entry(
 	     internal_xml_tag->attributes_array,
 	     &entry_index,
@@ -625,6 +721,25 @@ int libfwevt_xml_tag_append_element(
 	}
 	internal_xml_tag = (libfwevt_internal_xml_tag_t *) xml_tag;
 
+	/* Most XML tags have no elements hence the array is created on demand
+	 */
+	if( internal_xml_tag->elements_array == NULL )
+	{
+		if( libcdata_array_initialize(
+		     &( internal_xml_tag->elements_array ),
+		     0,
+		     error ) != 1 )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+			 LIBCERROR_RUNTIME_ERROR_INITIALIZE_FAILED,
+			 "%s: unable to create elements array.",
+			 function );
+
+			return( -1 );
+		}
+	}
 	if( libcdata_array_append_entry(
 	     internal_xml_tag->elements_array,
 	     &entry_index,
@@ -1055,8 +1170,8 @@ int libfwevt_xml_tag_get_number_of_attributes(
 	}
 	internal_xml_tag = (libfwevt_internal_xml_tag_t *) xml_tag;
 
-	if( libcdata_array_get_number_of_entries(
-	     internal_xml_tag->attributes_array,
+	if( libfwevt_internal_xml_tag_get_number_of_attributes(
+	     internal_xml_tag,
 	     number_of_attributes,
 	     error ) != 1 )
 	{
@@ -1195,8 +1310,8 @@ int libfwevt_xml_tag_get_attribute_by_utf8_name(
 
 		return( -1 );
 	}
-	if( libcdata_array_get_number_of_entries(
-	     internal_xml_tag->attributes_array,
+	if( libfwevt_internal_xml_tag_get_number_of_attributes(
+	     internal_xml_tag,
 	     &number_of_attributes,
 	     error ) != 1 )
 	{
@@ -1392,8 +1507,8 @@ int libfwevt_xml_tag_get_attribute_by_utf16_name(
 
 		return( -1 );
 	}
-	if( libcdata_array_get_number_of_entries(
-	     internal_xml_tag->attributes_array,
+	if( libfwevt_internal_xml_tag_get_number_of_attributes(
+	     internal_xml_tag,
 	     &number_of_attributes,
 	     error ) != 1 )
 	{
@@ -1534,8 +1649,8 @@ int libfwevt_xml_tag_get_number_of_elements(
 	}
 	internal_xml_tag = (libfwevt_internal_xml_tag_t *) xml_tag;
 
-	if( libcdata_array_get_number_of_entries(
-	     internal_xml_tag->elements_array,
+	if( libfwevt_internal_xml_tag_get_number_of_elements(
+	     internal_xml_tag,
 	     number_of_elements,
 	     error ) != 1 )
 	{
@@ -1674,8 +1789,8 @@ int libfwevt_xml_tag_get_element_by_utf8_name(
 
 		return( -1 );
 	}
-	if( libcdata_array_get_number_of_entries(
-	     internal_xml_tag->elements_array,
+	if( libfwevt_internal_xml_tag_get_number_of_elements(
+	     internal_xml_tag,
 	     &number_of_elements,
 	     error ) != 1 )
 	{
@@ -1871,8 +1986,8 @@ int libfwevt_xml_tag_get_element_by_utf16_name(
 
 		return( -1 );
 	}
-	if( libcdata_array_get_number_of_entries(
-	     internal_xml_tag->elements_array,
+	if( libfwevt_internal_xml_tag_get_number_of_elements(
+	     internal_xml_tag,
 	     &number_of_elements,
 	     error ) != 1 )
 	{
@@ -2121,8 +2236,8 @@ int libfwevt_xml_tag_get_utf8_xml_string_size(
 
 		return( -1 );
 	}
-	if( libcdata_array_get_number_of_entries(
-	     internal_xml_tag->attributes_array,
+	if( libfwevt_internal_xml_tag_get_number_of_attributes(
+	     internal_xml_tag,
 	     &number_of_attributes,
 	     error ) != 1 )
 	{
@@ -2143,8 +2258,8 @@ int libfwevt_xml_tag_get_utf8_xml_string_size(
 
 	if( internal_xml_tag->type == LIBFWEVT_XML_TAG_TYPE_NODE )
 	{
-		if( libcdata_array_get_number_of_entries(
-		     internal_xml_tag->elements_array,
+		if( libfwevt_internal_xml_tag_get_number_of_elements(
+		     internal_xml_tag,
 		     &number_of_elements,
 		     error ) != 1 )
 		{
@@ -2571,8 +2686,8 @@ int libfwevt_xml_tag_get_utf8_xml_string_with_index(
 
 	if( internal_xml_tag->type == LIBFWEVT_XML_TAG_TYPE_NODE )
 	{
-		if( libcdata_array_get_number_of_entries(
-		     internal_xml_tag->attributes_array,
+		if( libfwevt_internal_xml_tag_get_number_of_attributes(
+		     internal_xml_tag,
 		     &number_of_attributes,
 		     error ) != 1 )
 		{
@@ -2585,8 +2700,8 @@ int libfwevt_xml_tag_get_utf8_xml_string_with_index(
 
 			return( -1 );
 		}
-		if( libcdata_array_get_number_of_entries(
-		     internal_xml_tag->elements_array,
+		if( libfwevt_internal_xml_tag_get_number_of_elements(
+		     internal_xml_tag,
 		     &number_of_elements,
 		     error ) != 1 )
 		{
@@ -3169,8 +3284,8 @@ int libfwevt_xml_tag_get_utf16_xml_string_size(
 
 		return( -1 );
 	}
-	if( libcdata_array_get_number_of_entries(
-	     internal_xml_tag->attributes_array,
+	if( libfwevt_internal_xml_tag_get_number_of_attributes(
+	     internal_xml_tag,
 	     &number_of_attributes,
 	     error ) != 1 )
 	{
@@ -3191,8 +3306,8 @@ int libfwevt_xml_tag_get_utf16_xml_string_size(
 
 	if( internal_xml_tag->type == LIBFWEVT_XML_TAG_TYPE_NODE )
 	{
-		if( libcdata_array_get_number_of_entries(
-		     internal_xml_tag->elements_array,
+		if( libfwevt_internal_xml_tag_get_number_of_elements(
+		     internal_xml_tag,
 		     &number_of_elements,
 		     error ) != 1 )
 		{
@@ -3619,8 +3734,8 @@ int libfwevt_xml_tag_get_utf16_xml_string_with_index(
 
 	if( internal_xml_tag->type == LIBFWEVT_XML_TAG_TYPE_NODE )
 	{
-		if( libcdata_array_get_number_of_entries(
-		     internal_xml_tag->attributes_array,
+		if( libfwevt_internal_xml_tag_get_number_of_attributes(
+		     internal_xml_tag,
 		     &number_of_attributes,
 		     error ) != 1 )
 		{
@@ -3633,8 +3748,8 @@ int libfwevt_xml_tag_get_utf16_xml_string_with_index(
 
 			return( -1 );
 		}
-		if( libcdata_array_get_number_of_entries(
-		     internal_xml_tag->elements_array,
+		if( libfwevt_internal_xml_tag_get_number_of_elements(
+		     internal_xml_tag,
 		     &number_of_elements,
 		     error ) != 1 )
 		{
@@ -4336,8 +4451,8 @@ int libfwevt_xml_tag_debug_print(
 
 	if( internal_xml_tag->type == LIBFWEVT_XML_TAG_TYPE_NODE )
 	{
-		if( libcdata_array_get_number_of_entries(
-		     internal_xml_tag->attributes_array,
+		if( libfwevt_internal_xml_tag_get_number_of_attributes(
+		     internal_xml_tag,
 		     &number_of_attributes,
 		     error ) != 1 )
 		{
@@ -4350,8 +4465,8 @@ int libfwevt_xml_tag_debug_print(
 
 			return( -1 );
 		}
-		if( libcdata_array_get_number_of_entries(
-		     internal_xml_tag->elements_array,
+		if( libfwevt_internal_xml_tag_get_number_of_elements(
+		     internal_xml_tag,
 		     &number_of_elements,
 		     error ) != 1 )
 		{
