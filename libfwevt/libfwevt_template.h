@@ -62,7 +62,7 @@ struct libfwevt_internal_template
 	 */
 	uint32_t number_of_names;
 
-	/* The templat items offset
+	/* The template items offset
 	 */
 	uint32_t template_items_offset;
 

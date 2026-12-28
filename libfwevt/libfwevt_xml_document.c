@@ -1463,7 +1463,7 @@ int libfwevt_xml_document_read_character_reference(
 
 		goto on_error;
 	}
-	/* Make sure the character value data is in UTF-16 litte-endian
+	/* Make sure the character value data is in UTF-16 little-endian
 	 */
 	if( ( character_value_utf16_stream_size == 0 )
 	 || ( character_value_utf16_stream_size > ( MEMORY_MAXIMUM_ALLOCATION_SIZE / 2 ) ) )
@@ -2904,7 +2904,7 @@ int libfwevt_xml_document_read_entity_reference(
 
 		goto on_error;
 	}
-	/* Make sure the character value data is in UTF-16 litte-endian
+	/* Make sure the character value data is in UTF-16 little-endian
 	 */
 	entity_value_utf16_stream = (uint8_t *) memory_allocate(
 	                                         sizeof( uint8_t ) * 4 );
@@ -6056,7 +6056,7 @@ int libfwevt_xml_document_substitute_template_value(
 #if defined( HAVE_VERBOSE_OUTPUT )
 	if( template_value_type != substitution_value_type )
 	{
-		/* The size type can be substituded by a 32-bit or 64-bit hexadecimal integer
+		/* The size type can be substituted by a 32-bit or 64-bit hexadecimal integer
 		 * The same applies to it's array type
 		 */
 		if( ( ( template_value_type & 0x7f ) != LIBFWEVT_VALUE_TYPE_SIZE )

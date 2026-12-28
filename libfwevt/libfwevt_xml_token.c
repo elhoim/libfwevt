@@ -29,7 +29,7 @@
 #include "libfwevt_libcnotify.h"
 #include "libfwevt_xml_token.h"
 
-/* Creats a binary XML token
+/* Creates a binary XML token
  * Make sure the value xml_token is referencing, is set to NULL
  * Returns 1 if successful or -1 on error
  */

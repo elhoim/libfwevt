@@ -57,7 +57,7 @@ struct libfwevt_internal_event
 	 */
 	uint32_t opcode_offset;
 
-	/* The taks offset
+	/* The task offset
 	 */
 	uint32_t task_offset;
 
