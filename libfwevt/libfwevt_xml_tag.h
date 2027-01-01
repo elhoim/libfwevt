@@ -109,6 +109,16 @@ int libfwevt_xml_tag_append_value_data(
      int *data_segment_index,
      libcerror_error_t **error );
 
+int libfwevt_internal_xml_tag_get_number_of_attributes(
+     libfwevt_internal_xml_tag_t *internal_xml_tag,
+     int *number_of_attributes,
+     libcerror_error_t **error );
+
+int libfwevt_internal_xml_tag_get_number_of_elements(
+     libfwevt_internal_xml_tag_t *internal_xml_tag,
+     int *number_of_elements,
+     libcerror_error_t **error );
+
 int libfwevt_xml_tag_append_attribute(
      libfwevt_xml_tag_t *xml_tag,
      libfwevt_xml_tag_t *attribute_xml_tag,

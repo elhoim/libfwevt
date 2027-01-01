@@ -1745,6 +1745,378 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libfwevt_internal_xml_tag_get_number_of_attributes function
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_internal_xml_tag_get_number_of_attributes(
+     void )
+{
+	libcerror_error_t *error              = NULL;
+	libfwevt_xml_tag_t *attribute_xml_tag = NULL;
+	libfwevt_xml_tag_t *xml_tag           = NULL;
+	int number_of_attributes              = -1;
+	int result                            = 0;
+
+	/* Initialize test
+	 */
+	result = libfwevt_xml_tag_initialize(
+	          &xml_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "xml_tag",
+	 xml_tag );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfwevt_xml_tag_initialize(
+	          &attribute_xml_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "attribute_xml_tag",
+	 attribute_xml_tag );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test with an XML tag without attributes
+	 */
+	result = libfwevt_internal_xml_tag_get_number_of_attributes(
+	          (libfwevt_internal_xml_tag_t *) xml_tag,
+	          &number_of_attributes,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "number_of_attributes",
+	 number_of_attributes,
+	 0 );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test with an XML tag with 1 attribute
+	 */
+	result = libfwevt_xml_tag_append_attribute(
+	          xml_tag,
+	          attribute_xml_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* The attribute XML tag is now managed by the XML tag
+	 */
+	attribute_xml_tag = NULL;
+
+	result = libfwevt_internal_xml_tag_get_number_of_attributes(
+	          (libfwevt_internal_xml_tag_t *) xml_tag,
+	          &number_of_attributes,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "number_of_attributes",
+	 number_of_attributes,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libfwevt_internal_xml_tag_get_number_of_attributes(
+	          NULL,
+	          &number_of_attributes,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_tag_get_number_of_attributes(
+	          (libfwevt_internal_xml_tag_t *) xml_tag,
+	          NULL,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libfwevt_internal_xml_tag_free(
+	          (libfwevt_internal_xml_tag_t **) &xml_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "xml_tag",
+	 xml_tag );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( attribute_xml_tag != NULL )
+	{
+		libfwevt_internal_xml_tag_free(
+		 (libfwevt_internal_xml_tag_t **) &attribute_xml_tag,
+		 NULL );
+	}
+	if( xml_tag != NULL )
+	{
+		libfwevt_internal_xml_tag_free(
+		 (libfwevt_internal_xml_tag_t **) &xml_tag,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libfwevt_internal_xml_tag_get_number_of_elements function
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_internal_xml_tag_get_number_of_elements(
+     void )
+{
+	libcerror_error_t *error            = NULL;
+	libfwevt_xml_tag_t *element_xml_tag = NULL;
+	libfwevt_xml_tag_t *xml_tag         = NULL;
+	int number_of_elements              = -1;
+	int result                          = 0;
+
+	/* Initialize test
+	 */
+	result = libfwevt_xml_tag_initialize(
+	          &xml_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "xml_tag",
+	 xml_tag );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfwevt_xml_tag_initialize(
+	          &element_xml_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "element_xml_tag",
+	 element_xml_tag );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test with an XML tag without elements
+	 */
+	result = libfwevt_internal_xml_tag_get_number_of_elements(
+	          (libfwevt_internal_xml_tag_t *) xml_tag,
+	          &number_of_elements,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "number_of_elements",
+	 number_of_elements,
+	 0 );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test with an XML tag with 1 element
+	 */
+	result = libfwevt_xml_tag_append_element(
+	          xml_tag,
+	          element_xml_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* The element XML tag is now managed by the XML tag
+	 */
+	element_xml_tag = NULL;
+
+	result = libfwevt_internal_xml_tag_get_number_of_elements(
+	          (libfwevt_internal_xml_tag_t *) xml_tag,
+	          &number_of_elements,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "number_of_elements",
+	 number_of_elements,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libfwevt_internal_xml_tag_get_number_of_elements(
+	          NULL,
+	          &number_of_elements,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_tag_get_number_of_elements(
+	          (libfwevt_internal_xml_tag_t *) xml_tag,
+	          NULL,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libfwevt_internal_xml_tag_free(
+	          (libfwevt_internal_xml_tag_t **) &xml_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "xml_tag",
+	 xml_tag );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( element_xml_tag != NULL )
+	{
+		libfwevt_internal_xml_tag_free(
+		 (libfwevt_internal_xml_tag_t **) &element_xml_tag,
+		 NULL );
+	}
+	if( xml_tag != NULL )
+	{
+		libfwevt_internal_xml_tag_free(
+		 (libfwevt_internal_xml_tag_t **) &xml_tag,
+		 NULL );
+	}
+	return( 0 );
+}
+
 /* Tests the libfwevt_xml_tag_get_number_of_attributes function
  * Returns 1 if successful or 0 if not
  */
@@ -4575,6 +4947,14 @@ int main(
 	FWEVT_TEST_RUN(
 	 "libfwevt_xml_tag_set_value_data",
 	 fwevt_test_xml_tag_set_value_data );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_internal_xml_tag_get_number_of_attributes",
+	 fwevt_test_internal_xml_tag_get_number_of_attributes );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_internal_xml_tag_get_number_of_elements",
+	 fwevt_test_internal_xml_tag_get_number_of_elements );
 
 	/* TODO: add tests for libfwevt_xml_tag_append_value_data */
 
