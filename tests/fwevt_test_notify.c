@@ -1,7 +1,7 @@
 /*
  * Library notification functions test program
  *
- * Copyright (C) 2011-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2011-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -23,6 +23,20 @@
 #include <file_stream.h>
 #include <types.h>
 
+#if defined( HAVE_GNU_DL_DLSYM ) && defined( __GNUC__ )
+#if !defined( __USE_GNU )
+#define __USE_GNU
+#define FWEVT_TEST_DEFINITION_GNU
+#endif
+
+#include <dlfcn.h>
+
+#if defined( FWEVT_TEST_DEFINITION_GNU )
+#undef __USE_GNU
+#undef FWEVT_TEST_DEFINITION_GNU
+#endif
+#endif /* defined( HAVE_GNU_DL_DLSYM ) && defined( __GNUC__ ) */
+
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )
 #include <stdlib.h>
 #endif
@@ -31,6 +45,52 @@
 #include "fwevt_test_libfwevt.h"
 #include "fwevt_test_macros.h"
 #include "fwevt_test_unused.h"
+
+#if defined( HAVE_GNU_DL_DLSYM ) && defined( __GNUC__ ) && !defined( __clang__ ) && !defined( __CYGWIN__ ) && !defined( LIBFWEVT_DLL_IMPORT )
+#define HAVE_FWEVT_TEST_FUNCTION_HOOK	1
+#endif
+
+#if defined( HAVE_FWEVT_TEST_FUNCTION_HOOK )
+
+static int (*fwevt_test_real_fclose)( FILE * ) = NULL;
+int fwevt_test_fclose_attempts_before_fail     = -1;
+
+/* Custom fclose for testing error cases
+ * Returns 0 if successful or EOF on error
+ */
+int fclose(
+     FILE *stream )
+{
+	int result = 0;
+
+	if( fwevt_test_real_fclose == NULL )
+	{
+		fwevt_test_real_fclose = dlsym(
+		                          RTLD_NEXT,
+		                          "fclose" );
+
+		if( fwevt_test_real_fclose == NULL )
+		{
+			return( EOF );
+		}
+	}
+	if( fwevt_test_fclose_attempts_before_fail == 0 )
+	{
+		fwevt_test_fclose_attempts_before_fail = -1;
+
+		return( EOF );
+	}
+	else if( fwevt_test_fclose_attempts_before_fail > 0 )
+	{
+		fwevt_test_fclose_attempts_before_fail--;
+	}
+	result = fwevt_test_real_fclose(
+	          stream );
+
+	return( result );
+}
+
+#endif /* defined( HAVE_FWEVT_TEST_FUNCTION_HOOK ) */
 
 /* Tests the libfwevt_notify_set_verbose function
  * Returns 1 if successful or 0 if not
@@ -70,13 +130,69 @@ int fwevt_test_notify_set_stream(
 	 "error",
 	 error );
 
+#if defined( HAVE_FWEVT_TEST_FUNCTION_HOOK )
+
 	/* Test error cases
 	 */
-/* TODO test libcnotify_stream_set failure */
+	result = libfwevt_notify_stream_open(
+	          "notify_stream.log",
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	fwevt_test_fclose_attempts_before_fail = 0;
+
+	result = libfwevt_notify_set_stream(
+	          NULL,
+	          &error );
+
+	if( fwevt_test_fclose_attempts_before_fail != -1 )
+	{
+		fwevt_test_fclose_attempts_before_fail = -1;
+	}
+	else
+	{
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FWEVT_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	/* Close the stream left open by the failed close attempt
+	 */
+	result = libfwevt_notify_stream_close(
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+#endif /* defined( HAVE_FWEVT_TEST_FUNCTION_HOOK ) */
 
 	return( 1 );
 
 on_error:
+#if defined( HAVE_FWEVT_TEST_FUNCTION_HOOK )
+	fwevt_test_fclose_attempts_before_fail = -1;
+#endif
 	if( error != NULL )
 	{
 		libcerror_error_free(
@@ -175,13 +291,68 @@ int fwevt_test_notify_stream_close(
 	 "error",
 	 error );
 
+#if defined( HAVE_FWEVT_TEST_FUNCTION_HOOK )
+
 	/* Test error cases
 	 */
-/* TODO test libcnotify_stream_close failure */
+	result = libfwevt_notify_stream_open(
+	          "notify_stream.log",
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	fwevt_test_fclose_attempts_before_fail = 0;
+
+	result = libfwevt_notify_stream_close(
+	          &error );
+
+	if( fwevt_test_fclose_attempts_before_fail != -1 )
+	{
+		fwevt_test_fclose_attempts_before_fail = -1;
+	}
+	else
+	{
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FWEVT_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	/* Close the stream left open by the failed close attempt
+	 */
+	result = libfwevt_notify_stream_close(
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+#endif /* defined( HAVE_FWEVT_TEST_FUNCTION_HOOK ) */
 
 	return( 1 );
 
 on_error:
+#if defined( HAVE_FWEVT_TEST_FUNCTION_HOOK )
+	fwevt_test_fclose_attempts_before_fail = -1;
+#endif
 	if( error != NULL )
 	{
 		libcerror_error_free(
@@ -207,23 +378,22 @@ int main(
 
 	FWEVT_TEST_RUN(
 	 "libfwevt_notify_set_verbose",
-	 fwevt_test_notify_set_verbose )
+	 fwevt_test_notify_set_verbose );
 
 	FWEVT_TEST_RUN(
 	 "libfwevt_notify_set_stream",
-	 fwevt_test_notify_set_stream )
+	 fwevt_test_notify_set_stream );
 
 	FWEVT_TEST_RUN(
 	 "libfwevt_notify_stream_open",
-	 fwevt_test_notify_stream_open )
+	 fwevt_test_notify_stream_open );
 
 	FWEVT_TEST_RUN(
 	 "libfwevt_notify_stream_close",
-	 fwevt_test_notify_stream_close )
+	 fwevt_test_notify_stream_close );
 
 	return( EXIT_SUCCESS );
 
 on_error:
 	return( EXIT_FAILURE );
 }
-

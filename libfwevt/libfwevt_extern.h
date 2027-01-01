@@ -1,7 +1,7 @@
 /*
  * The internal extern definition
  *
- * Copyright (C) 2011-2026, Joachim Metz <joachim.metz@gmail.com>
+ * Copyright (C) 2011-2027, Joachim Metz <joachim.metz@gmail.com>
  *
  * Refer to AUTHORS for acknowledgements.
  *
@@ -26,14 +26,14 @@
 
 #if !defined( __CYGWIN__ ) && !defined( _WIN32 ) && defined( __has_attribute )
 #if __has_attribute( visibility )
-#define LIBFWEVT_INTERNAL	__attribute__((visibility("hidden"))) extern
+#define LIBFWEVT_INTERNAL			__attribute__((visibility("hidden"))) extern
 
 #else
-#define LIBFWEVT_INTERNAL	extern
+#define LIBFWEVT_INTERNAL			extern
 
 #endif /* __has_attribute( visibility ) */
 #else
-#define LIBFWEVT_INTERNAL	extern
+#define LIBFWEVT_INTERNAL			extern
 
 #endif /* !defined( __CYGWIN__ ) && !defined( _WIN32 ) && defined( __has_attribute ) */
 
@@ -44,10 +44,23 @@
 #include <libfwevt/extern.h>
 
 #else
-#define LIBFWEVT_EXTERN		/* extern */
-#define LIBFWEVT_EXTERN_VARIABLE	LIBFWEVT_INTERNAL
+#define LIBFWEVT_EXTERN			/* extern */
+#define LIBFWEVT_EXTERN_VARIABLE		LIBFWEVT_INTERNAL
 
 #endif /* !defined( HAVE_LOCAL_LIBFWEVT ) */
+
+#if defined( __clang__ ) && defined( __has_attribute )
+#if __has_attribute( ownership_holds )
+#define LIBFWEVT_HOLDS_OWNERSHIP( index )	__attribute__((ownership_holds(malloc, index)))
+
+#else
+#define LIBFWEVT_HOLDS_OWNERSHIP( index )
+
+#endif /* __has_attribute( ownership_holds ) */
+#else
+#define LIBFWEVT_HOLDS_OWNERSHIP( index )
+
+#endif /* defined( __clang__ ) && defined( __has_attribute ) */
 
 #endif /* !defined( _LIBFWEVT_INTERNAL_EXTERN_H ) */
 
