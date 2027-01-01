@@ -22,6 +22,7 @@
 #include <common.h>
 #include <byte_stream.h>
 #include <file_stream.h>
+#include <memory.h>
 #include <types.h>
 
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )
@@ -34,7 +35,10 @@
 #include "fwevt_test_memory.h"
 #include "fwevt_test_unused.h"
 
+#include "../libfwevt/libfwevt_channel.h"
+#include "../libfwevt/libfwevt_libcdata.h"
 #include "../libfwevt/libfwevt_provider.h"
+#include "../libfwevt/libfwevt_task.h"
 
 uint8_t fwevt_test_provider_identifier_data1[ 16 ] = {
 	0x53, 0xea, 0xa2, 0x06, 0x6c, 0xfc, 0xe5, 0x42, 0x91, 0x76, 0x18, 0x74, 0x9a, 0xb2, 0xca, 0x13 };
@@ -78,6 +82,64 @@ uint8_t fwevt_test_provider_data1[ 598 ] = {
 	0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x01, 0xb0, 0x78, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
+uint8_t fwevt_test_provider_data2[ 884 ] = {
+	0x43, 0x52, 0x49, 0x4d, 0x74, 0x03, 0x00, 0x00, 0x05, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 0x00,
+	0x53, 0xea, 0xa2, 0x06, 0x6c, 0xfc, 0xe5, 0x42, 0x91, 0x76, 0x18, 0x74, 0x9a, 0xb2, 0xca, 0x13,
+	0x24, 0x00, 0x00, 0x00, 0x57, 0x45, 0x56, 0x54, 0x50, 0x03, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff,
+	0x08, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x04, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xd0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x14, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x58, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x9c, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x20, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x43, 0x48, 0x41, 0x4e, 0x50, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00,
+	0xac, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x11, 0x00, 0x00, 0x00,
+	0xc4, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x18, 0x00, 0x00, 0x00,
+	0x53, 0x00, 0x65, 0x00, 0x63, 0x00, 0x75, 0x00, 0x72, 0x00, 0x69, 0x00, 0x74, 0x00, 0x79, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00, 0x41, 0x00, 0x70, 0x00, 0x70, 0x00, 0x00, 0x00,
+	0x4b, 0x45, 0x59, 0x57, 0x44, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x10, 0xfc, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x10, 0x08, 0x01, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00,
+	0x6b, 0x00, 0x77, 0x00, 0x31, 0x00, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00, 0x6b, 0x00, 0x77, 0x00,
+	0x32, 0x00, 0x00, 0x00, 0x4c, 0x45, 0x56, 0x4c, 0x44, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00,
+	0x02, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x50, 0x38, 0x01, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00,
+	0x03, 0x00, 0x00, 0x50, 0x48, 0x01, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x65, 0x00, 0x72, 0x00,
+	0x72, 0x00, 0x6f, 0x00, 0x72, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x77, 0x00, 0x61, 0x00,
+	0x72, 0x00, 0x6e, 0x00, 0x00, 0x00, 0x00, 0x00, 0x4f, 0x50, 0x43, 0x4f, 0x44, 0x00, 0x00, 0x00,
+	0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x0a, 0x00, 0x00, 0x30, 0x7c, 0x01, 0x00, 0x00,
+	0x00, 0x00, 0x0b, 0x00, 0x0b, 0x00, 0x00, 0x30, 0x8c, 0x01, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00,
+	0x73, 0x00, 0x74, 0x00, 0x61, 0x00, 0x72, 0x00, 0x74, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00,
+	0x73, 0x00, 0x74, 0x00, 0x6f, 0x00, 0x70, 0x00, 0x00, 0x00, 0x00, 0x00, 0x54, 0x41, 0x53, 0x4b,
+	0x64, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x70,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0xe0, 0x01, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x70, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xf0, 0x01, 0x00, 0x00,
+	0x10, 0x00, 0x00, 0x00, 0x74, 0x00, 0x61, 0x00, 0x73, 0x00, 0x6b, 0x00, 0x35, 0x00, 0x00, 0x00,
+	0x10, 0x00, 0x00, 0x00, 0x74, 0x00, 0x61, 0x00, 0x73, 0x00, 0x6b, 0x00, 0x36, 0x00, 0x00, 0x00,
+	0x4d, 0x41, 0x50, 0x53, 0x20, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x14, 0x02, 0x00, 0x00,
+	0x18, 0x02, 0x00, 0x00, 0x56, 0x4d, 0x41, 0x50, 0x42, 0x4d, 0x41, 0x50, 0x00, 0x00, 0x00, 0x00,
+	0x54, 0x54, 0x42, 0x4c, 0xe4, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x54, 0x45, 0x4d, 0x50,
+	0x90, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x74, 0x02, 0x00, 0x00,
+	0x01, 0x00, 0x00, 0x00, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b,
+	0x0c, 0x0d, 0x0e, 0x0f, 0x0f, 0x01, 0x01, 0x00, 0x01, 0xff, 0xff, 0x12, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x01, 0x00, 0x64, 0x00, 0x00, 0x00, 0x02, 0x0d, 0x00, 0x00, 0x01, 0x0d, 0x01, 0x00, 0x08,
+	0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x01, 0x00, 0x00, 0x00, 0x9c, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x08, 0x08, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0xac, 0x02, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00,
+	0x4e, 0x00, 0x61, 0x00, 0x6d, 0x00, 0x65, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00,
+	0x43, 0x00, 0x6f, 0x00, 0x75, 0x00, 0x6e, 0x00, 0x74, 0x00, 0x00, 0x00, 0x54, 0x45, 0x4d, 0x50,
+	0x48, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x01, 0x00, 0x00, 0x00, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b,
+	0x0c, 0x0d, 0x0e, 0x0f, 0x0f, 0x01, 0x01, 0x00, 0x01, 0xff, 0xff, 0x10, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x01, 0x00, 0x64, 0x00, 0x00, 0x00, 0x02, 0x05, 0x01, 0x01, 0x00, 0x7a, 0x00, 0x04, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x45, 0x56, 0x4e, 0x54, 0x70, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x64, 0x00, 0x01, 0x10, 0x02, 0x0a, 0x05, 0x00, 0x01, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x64, 0x00, 0x00, 0xb0, 0x2c, 0x02, 0x00, 0x00, 0x64, 0x01, 0x00, 0x00,
+	0x20, 0x01, 0x00, 0x00, 0xa8, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x65, 0x00, 0x01, 0x10, 0x02, 0x0a, 0x05, 0x00, 0x01, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x65, 0x00, 0x00, 0xb0, 0xbc, 0x02, 0x00, 0x00, 0x64, 0x01, 0x00, 0x00,
+	0x20, 0x01, 0x00, 0x00, 0xa8, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00 };
 
 #if defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT )
 
@@ -4810,6 +4872,847 @@ on_error:
 
 #endif /* defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT ) */
 
+#if defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT )
+
+/* Tests the libfwevt_provider_read functions with invalid section offsets
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_provider_read_section_offsets(
+     void )
+{
+	int (*read_functions[ 8 ])(
+	       libfwevt_provider_t *,
+	       const uint8_t *,
+	       size_t,
+	       libcerror_error_t ** )          = {
+		&libfwevt_provider_read_channels,
+		&libfwevt_provider_read_events,
+		&libfwevt_provider_read_keywords,
+		&libfwevt_provider_read_levels,
+		&libfwevt_provider_read_maps,
+		&libfwevt_provider_read_opcodes,
+		&libfwevt_provider_read_tasks,
+		&libfwevt_provider_read_templates };
+
+	uint8_t data[ sizeof( fwevt_test_provider_data2 ) ];
+	uint32_t *section_offsets[ 8 ];
+
+	libcerror_error_t *error                        = NULL;
+	libfwevt_internal_provider_t *internal_provider = NULL;
+	libfwevt_provider_t *provider                   = NULL;
+	uint32_t section_offset                         = 0;
+	int result                                      = 0;
+	int section_index                               = 0;
+
+	/* Initialize test
+	 */
+	result = libfwevt_provider_initialize(
+	          &provider,
+	          fwevt_test_provider_identifier_data1,
+	          16,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_provider_read_data(
+	          provider,
+	          fwevt_test_provider_data2,
+	          884,
+	          36,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	internal_provider = (libfwevt_internal_provider_t *) provider;
+
+	section_offsets[ 0 ] = &( internal_provider->channels_offset );
+	section_offsets[ 1 ] = &( internal_provider->events_offset );
+	section_offsets[ 2 ] = &( internal_provider->keywords_offset );
+	section_offsets[ 3 ] = &( internal_provider->levels_offset );
+	section_offsets[ 4 ] = &( internal_provider->maps_offset );
+	section_offsets[ 5 ] = &( internal_provider->opcodes_offset );
+	section_offsets[ 6 ] = &( internal_provider->tasks_offset );
+	section_offsets[ 7 ] = &( internal_provider->templates_offset );
+
+	for( section_index = 0;
+	     section_index < 8;
+	     section_index++ )
+	{
+		/* Test a section offset that leaves no room for the section
+		 */
+		section_offset = *( section_offsets[ section_index ] );
+
+		*( section_offsets[ section_index ] ) = 880;
+
+		result = read_functions[ section_index ](
+		          provider,
+		          fwevt_test_provider_data2,
+		          884,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FWEVT_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+
+		*( section_offsets[ section_index ] ) = section_offset;
+
+		/* Test an unsupported section signature
+		 */
+		memory_copy(
+		 data,
+		 fwevt_test_provider_data2,
+		 sizeof( fwevt_test_provider_data2 ) );
+
+		data[ section_offset ] = (uint8_t) 'X';
+
+		result = read_functions[ section_index ](
+		          provider,
+		          data,
+		          sizeof( fwevt_test_provider_data2 ),
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FWEVT_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	/* Test an events section offset of 0, which means there are no events
+	 */
+	internal_provider->events_offset = 0;
+
+	result = libfwevt_provider_read_events(
+	          provider,
+	          fwevt_test_provider_data2,
+	          884,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Clean up
+	 */
+	result = libfwevt_internal_provider_free(
+	          (libfwevt_internal_provider_t **) &provider,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( provider != NULL )
+	{
+		libfwevt_internal_provider_free(
+		 (libfwevt_internal_provider_t **) &provider,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests reading all the sections of a provider
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_provider_read_all_sections(
+     void )
+{
+#if defined( HAVE_FWEVT_TEST_MEMORY ) && defined( OPTIMIZATION_DISABLED )
+	uint8_t guid_data[ 16 ];
+
+	libfwevt_template_t *wevt_template = NULL;
+#endif
+	libcerror_error_t *error           = NULL;
+	libfwevt_provider_t *provider      = NULL;
+	libfwevt_channel_t *channel        = NULL;
+	libfwevt_event_t *event            = NULL;
+	libfwevt_keyword_t *keyword        = NULL;
+	libfwevt_level_t *level            = NULL;
+	libfwevt_map_t *map                = NULL;
+	libfwevt_opcode_t *opcode          = NULL;
+	libfwevt_task_t *task              = NULL;
+	uint32_t identifier                = 0;
+	int result                         = 0;
+
+	result = libfwevt_provider_initialize(
+	          &provider,
+	          fwevt_test_provider_identifier_data1,
+	          16,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_provider_read_data(
+	          provider,
+	          fwevt_test_provider_data2,
+	          884,
+	          36,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_provider_read_channels(
+	          provider,
+	          fwevt_test_provider_data2,
+	          884,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_provider_read_events(
+	          provider,
+	          fwevt_test_provider_data2,
+	          884,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_provider_read_keywords(
+	          provider,
+	          fwevt_test_provider_data2,
+	          884,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_provider_read_levels(
+	          provider,
+	          fwevt_test_provider_data2,
+	          884,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_provider_read_maps(
+	          provider,
+	          fwevt_test_provider_data2,
+	          884,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_provider_read_opcodes(
+	          provider,
+	          fwevt_test_provider_data2,
+	          884,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_provider_read_tasks(
+	          provider,
+	          fwevt_test_provider_data2,
+	          884,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_provider_read_templates(
+	          provider,
+	          fwevt_test_provider_data2,
+	          884,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_provider_get_task_by_index(
+	          provider,
+	          0,
+	          &task,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "identifier",
+	 (int) ( (libfwevt_internal_task_t *) task )->identifier,
+	 5 );
+
+	result = libfwevt_provider_get_task_by_index(
+	          provider,
+	          1,
+	          &task,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "identifier",
+	 (int) ( (libfwevt_internal_task_t *) task )->identifier,
+	 6 );
+
+	result = libfwevt_provider_get_event_by_index(
+	          provider,
+	          1,
+	          &event,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_event_get_identifier(
+	          event,
+	          &identifier,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_EQUAL_UINT32(
+	 "identifier",
+	 identifier,
+	 (uint32_t) 101 );
+
+	result = libfwevt_provider_get_keyword_by_index(
+	          provider,
+	          1,
+	          &keyword,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "keyword",
+	 keyword );
+
+	result = libfwevt_provider_get_level_by_index(
+	          provider,
+	          1,
+	          &level,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "level",
+	 level );
+
+	result = libfwevt_provider_get_map_by_index(
+	          provider,
+	          1,
+	          &map,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "map",
+	 map );
+
+	result = libfwevt_provider_get_opcode_by_index(
+	          provider,
+	          1,
+	          &opcode,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "opcode",
+	 opcode );
+
+	result = libfwevt_provider_get_channel_by_index(
+	          provider,
+	          0,
+	          &channel,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_channel_get_identifier(
+	          channel,
+	          &identifier,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_EQUAL_UINT32(
+	 "identifier",
+	 identifier,
+	 (uint32_t) 16 );
+
+#if defined( HAVE_FWEVT_TEST_MEMORY ) && defined( OPTIMIZATION_DISABLED )
+
+	/* Test retrieving identifiers with memcpy failing
+	 */
+	result = libfwevt_provider_get_template_by_index(
+	          provider,
+	          0,
+	          &wevt_template,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	fwevt_test_memcpy_attempts_before_fail = 0;
+
+	result = libfwevt_provider_get_identifier(
+	          provider,
+	          guid_data,
+	          16,
+	          &error );
+
+	if( fwevt_test_memcpy_attempts_before_fail != -1 )
+	{
+		fwevt_test_memcpy_attempts_before_fail = -1;
+	}
+	else
+	{
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FWEVT_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	fwevt_test_memcpy_attempts_before_fail = 0;
+
+	result = libfwevt_template_get_identifier(
+	          wevt_template,
+	          guid_data,
+	          16,
+	          &error );
+
+	if( fwevt_test_memcpy_attempts_before_fail != -1 )
+	{
+		fwevt_test_memcpy_attempts_before_fail = -1;
+	}
+	else
+	{
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FWEVT_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_FWEVT_TEST_MEMORY ) && defined( OPTIMIZATION_DISABLED ) */
+
+	result = libfwevt_internal_provider_free(
+	          (libfwevt_internal_provider_t **) &provider,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( provider != NULL )
+	{
+		libfwevt_internal_provider_free(
+		 (libfwevt_internal_provider_t **) &provider,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#if defined( HAVE_FWEVT_TEST_MEMORY )
+
+/* Tests the libfwevt_provider_read functions with realloc failing
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_provider_read_realloc_failures(
+     void )
+{
+	int (*read_functions[ 8 ])(
+	       libfwevt_provider_t *,
+	       const uint8_t *,
+	       size_t,
+	       libcerror_error_t ** )          = {
+		&libfwevt_provider_read_channels,
+		&libfwevt_provider_read_events,
+		&libfwevt_provider_read_keywords,
+		&libfwevt_provider_read_levels,
+		&libfwevt_provider_read_maps,
+		&libfwevt_provider_read_opcodes,
+		&libfwevt_provider_read_tasks,
+		&libfwevt_provider_read_templates };
+
+	libcerror_error_t *error      = NULL;
+	libfwevt_provider_t *provider = NULL;
+	int function_index            = 0;
+	int result                    = 0;
+	int test_number               = 0;
+
+	for( function_index = 0;
+	     function_index < 8;
+	     function_index++ )
+	{
+		/* Read the section until resizing an array fails, the values are
+		 * appended to those that were read before
+		 */
+		result = libfwevt_provider_initialize(
+		          &provider,
+		          fwevt_test_provider_identifier_data1,
+		          16,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		result = libfwevt_provider_read_data(
+		          provider,
+		          fwevt_test_provider_data2,
+		          884,
+		          36,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		for( test_number = 0;
+		     test_number < 64;
+		     test_number++ )
+		{
+			fwevt_test_realloc_attempts_before_fail = 0;
+
+			result = read_functions[ function_index ](
+			          provider,
+			          fwevt_test_provider_data2,
+			          884,
+			          &error );
+
+			if( fwevt_test_realloc_attempts_before_fail == -1 )
+			{
+				break;
+			}
+			fwevt_test_realloc_attempts_before_fail = -1;
+
+			FWEVT_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+		}
+		/* The injected failure does not occur if the memory function cannot be replaced
+		 */
+		if( test_number < 64 )
+		{
+			FWEVT_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			FWEVT_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+
+		result = libfwevt_internal_provider_free(
+		          (libfwevt_internal_provider_t **) &provider,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+	}
+	return( 1 );
+
+on_error:
+	fwevt_test_realloc_attempts_before_fail = -1;
+
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( provider != NULL )
+	{
+		libfwevt_internal_provider_free(
+		 (libfwevt_internal_provider_t **) &provider,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#endif /* defined( HAVE_FWEVT_TEST_MEMORY ) */
+
+/* Tests the provider lookup functions with missing arrays and array entries
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_provider_missing_array_values(
+     void )
+{
+	libcdata_array_t *array                         = NULL;
+	libcerror_error_t *error                        = NULL;
+	libfwevt_event_t *event                         = NULL;
+	libfwevt_internal_provider_t *internal_provider = NULL;
+	libfwevt_provider_t *provider                   = NULL;
+	libfwevt_template_t *wevt_template              = NULL;
+	int entry_index                                 = 0;
+	int result                                      = 0;
+
+	/* Initialize test
+	 */
+	result = libfwevt_provider_initialize(
+	          &provider,
+	          fwevt_test_provider_identifier_data1,
+	          16,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	internal_provider = (libfwevt_internal_provider_t *) provider;
+
+	/* Test a missing events array
+	 */
+	array                           = internal_provider->events_array;
+	internal_provider->events_array = NULL;
+
+	result = libfwevt_provider_get_event_by_identifier(
+	          provider,
+	          100,
+	          &event,
+	          &error );
+
+	internal_provider->events_array = array;
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test a missing event in the events array
+	 */
+	result = libcdata_array_append_entry(
+	          internal_provider->events_array,
+	          &entry_index,
+	          NULL,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_provider_get_event_by_identifier(
+	          provider,
+	          100,
+	          &event,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test a missing templates array
+	 */
+	array                              = internal_provider->templates_array;
+	internal_provider->templates_array = NULL;
+
+	result = libfwevt_provider_get_template_by_offset(
+	          provider,
+	          100,
+	          &wevt_template,
+	          &error );
+
+	internal_provider->templates_array = array;
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test a missing template in the templates array
+	 */
+	result = libcdata_array_append_entry(
+	          internal_provider->templates_array,
+	          &entry_index,
+	          NULL,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_provider_get_template_by_offset(
+	          provider,
+	          100,
+	          &wevt_template,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libfwevt_internal_provider_free(
+	          (libfwevt_internal_provider_t **) &provider,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( provider != NULL )
+	{
+		libfwevt_internal_provider_free(
+		 (libfwevt_internal_provider_t **) &provider,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#endif /* defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT ) */
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -4884,6 +5787,26 @@ int main(
 	FWEVT_TEST_RUN(
 	 "libfwevt_provider_read_templates",
 	 fwevt_test_provider_read_templates );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_provider_read_section_offsets",
+	 fwevt_test_provider_read_section_offsets );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_provider_read_all_sections",
+	 fwevt_test_provider_read_all_sections );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_provider_missing_array_values",
+	 fwevt_test_provider_missing_array_values );
+
+#if defined( HAVE_FWEVT_TEST_MEMORY )
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_provider_read_realloc_failures",
+	 fwevt_test_provider_read_realloc_failures );
+
+#endif /* defined( HAVE_FWEVT_TEST_MEMORY ) */
 
 	FWEVT_TEST_RUN(
 	 "libfwevt_provider_compare_identifier",

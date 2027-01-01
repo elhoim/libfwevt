@@ -165,6 +165,7 @@ fwevt_test_manifest_SOURCES = \
 
 fwevt_test_manifest_LDADD = \
 	../libfwevt/libfwevt.la \
+	@LIBCDATA_LIBADD@ \
 	@LIBCERROR_LIBADD@
 
 fwevt_test_map_SOURCES = \
@@ -212,6 +213,7 @@ fwevt_test_provider_SOURCES = \
 
 fwevt_test_provider_LDADD = \
 	../libfwevt/libfwevt.la \
+	@LIBCDATA_LIBADD@ \
 	@LIBCERROR_LIBADD@
 
 fwevt_test_support_SOURCES = \
@@ -321,6 +323,7 @@ fwevt_test_xml_value_SOURCES = \
 
 fwevt_test_xml_value_LDADD = \
 	../libfwevt/libfwevt.la \
+	@LIBCDATA_LIBADD@ \
 	@LIBCERROR_LIBADD@
 
 AUTOM4TE = autom4te

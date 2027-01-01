@@ -1157,6 +1157,176 @@ on_error:
 
 #endif /* defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT ) */
 
+#if defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT )
+
+/* Tests the libfwevt_channel_read_data function with invalid arguments
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_channel_read_data_invalid_arguments(
+     void )
+{
+	uint8_t empty_data[ 40 ]    = { 0 };
+
+	libcerror_error_t *error    = NULL;
+	libfwevt_channel_t *channel = NULL;
+	int result                  = 0;
+
+	result = libfwevt_channel_initialize(
+	          &channel,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_channel_read_data(
+	          channel,
+	          NULL,
+	          40,
+	          0,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_channel_read_data(
+	          channel,
+	          fwevt_test_channel_data1,
+	          (size_t) SSIZE_MAX + 1,
+	          0,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test a data offset beyond the data size, in data that would otherwise
+	 * be read as a channel without a name
+	 */
+	result = libfwevt_channel_read_data(
+	          channel,
+	          empty_data,
+	          20,
+	          21,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_channel_read_data(
+	          channel,
+	          fwevt_test_channel_data1,
+	          15,
+	          0,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_channel_read_data(
+	          channel,
+	          fwevt_test_channel_data1,
+	          40,
+	          25,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test a data offset that leaves no room for the channel
+	 */
+	result = libfwevt_channel_read_data(
+	          channel,
+	          empty_data,
+	          24,
+	          9,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_channel_free(
+	          (libfwevt_internal_channel_t **) &channel,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( channel != NULL )
+	{
+		libfwevt_internal_channel_free(
+		 (libfwevt_internal_channel_t **) &channel,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#endif /* defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT ) */
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -1199,6 +1369,10 @@ int main(
 	FWEVT_TEST_RUN(
 	 "libfwevt_channel_read_data",
 	 fwevt_test_channel_read_data );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_channel_read_data_invalid_arguments",
+	 fwevt_test_channel_read_data_invalid_arguments );
 
 	/* Set up channel for getter tests
 	 */

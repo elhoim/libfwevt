@@ -611,6 +611,146 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the rounding of the last digit of the floating point strings
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_floating_point_copy_rounding(
+     void )
+{
+	uint16_t utf16_string[ 32 ];
+	uint8_t utf8_string[ 32 ];
+
+	uint8_t expected_string[ 14 ] = "1.234568e+000";
+
+	libcerror_error_t *error      = NULL;
+	size_t string_index           = 0;
+	size_t utf16_string_index     = 0;
+	size_t utf8_string_index      = 0;
+	int result                    = 0;
+
+	/* 1.2345678 rounded up to 7 significant digits
+	 */
+	utf8_string_index = 0;
+
+	result = libfwevt_float32_copy_to_utf8_string_with_index(
+	          0x3f9e0651UL,
+	          utf8_string,
+	          32,
+	          &utf8_string_index,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = narrow_string_compare(
+	          (char *) utf8_string,
+	          "1.234568e+000",
+	          14 );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	utf8_string_index = 0;
+
+	result = libfwevt_float64_copy_to_utf8_string_with_index(
+	          ( (uint64_t) 0x3ff3c0caUL << 32 ) | 0x2a5b1d5dUL,
+	          utf8_string,
+	          32,
+	          &utf8_string_index,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = narrow_string_compare(
+	          (char *) utf8_string,
+	          "1.234568e+000",
+	          14 );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	utf16_string_index = 0;
+
+	result = libfwevt_float32_copy_to_utf16_string_with_index(
+	          0x3f9e0651UL,
+	          utf16_string,
+	          32,
+	          &utf16_string_index,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	for( string_index = 0;
+	     string_index < 14;
+	     string_index++ )
+	{
+		FWEVT_TEST_ASSERT_EQUAL_UINT16(
+		 "utf16_string[ string_index ]",
+		 utf16_string[ string_index ],
+		 (uint16_t) expected_string[ string_index ] );
+	}
+	utf16_string_index = 0;
+
+	result = libfwevt_float64_copy_to_utf16_string_with_index(
+	          ( (uint64_t) 0x3ff3c0caUL << 32 ) | 0x2a5b1d5dUL,
+	          utf16_string,
+	          32,
+	          &utf16_string_index,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	for( string_index = 0;
+	     string_index < 14;
+	     string_index++ )
+	{
+		FWEVT_TEST_ASSERT_EQUAL_UINT16(
+		 "utf16_string[ string_index ]",
+		 utf16_string[ string_index ],
+		 (uint16_t) expected_string[ string_index ] );
+	}
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT ) */
 
 /* The main program
@@ -653,6 +793,10 @@ int main(
 	FWEVT_TEST_RUN(
 	 "libfwevt_float64_copy_to_utf16_string_with_index",
 	 fwevt_test_float64_copy_to_utf16_string_with_index );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_floating_point_copy_rounding",
+	 fwevt_test_floating_point_copy_rounding );
 
 #endif /* defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT ) */
 

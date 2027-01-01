@@ -744,6 +744,115 @@ on_error:
 	return( 0 );
 }
 
+#if defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT )
+
+/* Tests the libfwevt_event_get_version function
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_event_get_version(
+     void )
+{
+	libcerror_error_t *error = NULL;
+	libfwevt_event_t *event  = NULL;
+	uint8_t version          = 0;
+	int result               = 0;
+
+	/* Initialize test
+	 */
+	result = libfwevt_event_initialize(
+	          &event,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	( (libfwevt_internal_event_t *) event )->version = 2;
+
+	/* Test regular cases
+	 */
+	result = libfwevt_event_get_version(
+	          event,
+	          &version,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_EQUAL_UINT8(
+	 "version",
+	 version,
+	 2 );
+
+	/* Test error cases
+	 */
+	result = libfwevt_event_get_version(
+	          NULL,
+	          &version,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_event_get_version(
+	          event,
+	          NULL,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libfwevt_internal_event_free(
+	          (libfwevt_internal_event_t **) &event,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( event != NULL )
+	{
+		libfwevt_internal_event_free(
+		 (libfwevt_internal_event_t **) &event,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#endif /* defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT ) */
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -788,6 +897,10 @@ int main(
 	FWEVT_TEST_RUN(
 	 "libfwevt_event_read_data",
 	 fwevt_test_event_read_data );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_event_get_version",
+	 fwevt_test_event_get_version );
 
 #if !defined( __BORLANDC__ ) || ( __BORLANDC__ >= 0x0560 )
 
