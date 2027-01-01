@@ -35,6 +35,7 @@
 #include "fwevt_test_memory.h"
 #include "fwevt_test_unused.h"
 
+#include "../libfwevt/libfwevt_libcdata.h"
 #include "../libfwevt/libfwevt_xml_tag.h"
 #include "../libfwevt/libfwevt_xml_value.h"
 
@@ -4524,6 +4525,1485 @@ on_error:
 
 #endif /* #if defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT ) */
 
+#if defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT )
+
+/* Creates a XML tag with a name and an optional UTF-16 value
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_xml_tag_create_with_data(
+     libfwevt_xml_tag_t **xml_tag,
+     uint8_t type,
+     const uint8_t *name_data,
+     size_t name_data_size,
+     const uint8_t *value_data,
+     size_t value_data_size )
+{
+	libcerror_error_t *error = NULL;
+
+	if( libfwevt_xml_tag_initialize(
+	     xml_tag,
+	     &error ) != 1 )
+	{
+		goto on_error;
+	}
+	if( libfwevt_xml_tag_set_type(
+	     *xml_tag,
+	     type,
+	     &error ) != 1 )
+	{
+		goto on_error;
+	}
+	if( libfwevt_xml_tag_set_name_data(
+	     *xml_tag,
+	     name_data,
+	     name_data_size,
+	     &error ) != 1 )
+	{
+		goto on_error;
+	}
+	if( value_data != NULL )
+	{
+		if( libfwevt_xml_tag_set_value_type(
+		     *xml_tag,
+		     LIBFWEVT_VALUE_TYPE_STRING_UTF16,
+		     &error ) != 1 )
+		{
+			goto on_error;
+		}
+		if( libfwevt_xml_tag_set_value_data(
+		     *xml_tag,
+		     value_data,
+		     value_data_size,
+		     &error ) != 1 )
+		{
+			goto on_error;
+		}
+	}
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests that the XML string functions of a XML tag fail
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_xml_tag_check_xml_string_errors(
+     libfwevt_xml_tag_t *xml_tag )
+{
+	uint16_t utf16_string[ 64 ];
+	uint8_t utf8_string[ 64 ];
+
+	libcerror_error_t *error = NULL;
+	size_t string_index      = 0;
+	size_t string_size       = 0;
+	int result               = 0;
+
+	result = libfwevt_xml_tag_get_utf8_xml_string_size(
+	          xml_tag,
+	          0,
+	          &string_size,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_xml_tag_get_utf16_xml_string_size(
+	          xml_tag,
+	          0,
+	          &string_size,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfwevt_xml_tag_get_utf8_xml_string_with_index(
+	          xml_tag,
+	          0,
+	          utf8_string,
+	          64,
+	          &string_index,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 0;
+
+	result = libfwevt_xml_tag_get_utf16_xml_string_with_index(
+	          xml_tag,
+	          0,
+	          utf16_string,
+	          64,
+	          &string_index,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the XML string functions with names and values that are not valid UTF-16
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_xml_tag_xml_string_invalid_data(
+     void )
+{
+	uint8_t name_data[ 4 ]        = { 'a', 0, 0, 0 };
+	uint8_t odd_data[ 3 ]         = { 'a', 0, 'b' };
+	uint8_t types[ 3 ]            = { LIBFWEVT_XML_TAG_TYPE_NODE, LIBFWEVT_XML_TAG_TYPE_CDATA, LIBFWEVT_XML_TAG_TYPE_PI };
+
+	libcerror_error_t *error      = NULL;
+	libfwevt_xml_tag_t *child_tag = NULL;
+	libfwevt_xml_tag_t *xml_tag   = NULL;
+	size_t string_size            = 0;
+	int result                    = 0;
+	int test_number               = 0;
+
+	/* Test an invalid name and invalid value of every type of XML tag
+	 */
+	for( test_number = 0;
+	     test_number < 6;
+	     test_number++ )
+	{
+		result = fwevt_test_xml_tag_create_with_data(
+		          &xml_tag,
+		          types[ test_number % 3 ],
+		          ( test_number < 3 ) ? odd_data : name_data,
+		          ( test_number < 3 ) ? 3 : 4,
+		          ( test_number < 3 ) ? name_data : odd_data,
+		          ( test_number < 3 ) ? 4 : 3 );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		if( test_number != 1 )
+		{
+			result = fwevt_test_xml_tag_check_xml_string_errors(
+			          xml_tag );
+
+			FWEVT_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+		}
+		else
+		{
+			/* A CDATA XML tag does not use its name
+			 */
+			result = libfwevt_xml_tag_get_utf8_xml_string_size(
+			          xml_tag,
+			          0,
+			          &string_size,
+			          LIBUNA_CODEPAGE_WINDOWS_1252,
+			          &error );
+
+			FWEVT_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+
+			FWEVT_TEST_ASSERT_EQUAL_SIZE(
+			 "string_size",
+			 string_size,
+			 sizeof( "<![CDATA[a]]>\n" ) );
+		}
+		result = libfwevt_internal_xml_tag_free(
+		          (libfwevt_internal_xml_tag_t **) &xml_tag,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+	}
+	/* Test a XML tag with an invalid attribute name, attribute value, element name
+	 * and a missing attribute and element
+	 */
+	for( test_number = 0;
+	     test_number < 5;
+	     test_number++ )
+	{
+		result = fwevt_test_xml_tag_create_with_data(
+		          &xml_tag,
+		          LIBFWEVT_XML_TAG_TYPE_NODE,
+		          name_data,
+		          4,
+		          NULL,
+		          0 );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		if( test_number < 3 )
+		{
+			result = fwevt_test_xml_tag_create_with_data(
+			          &child_tag,
+			          LIBFWEVT_XML_TAG_TYPE_NODE,
+			          ( test_number != 1 ) ? odd_data : name_data,
+			          ( test_number != 1 ) ? 3 : 4,
+			          ( test_number != 1 ) ? name_data : odd_data,
+			          ( test_number != 1 ) ? 4 : 3 );
+
+			FWEVT_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+		}
+		if( ( test_number == 2 )
+		 || ( test_number == 4 ) )
+		{
+			result = libfwevt_xml_tag_append_element(
+			          xml_tag,
+			          child_tag,
+			          &error );
+		}
+		else
+		{
+			result = libfwevt_xml_tag_append_attribute(
+			          xml_tag,
+			          child_tag,
+			          &error );
+		}
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		child_tag = NULL;
+
+		result = fwevt_test_xml_tag_check_xml_string_errors(
+		          xml_tag );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		result = libfwevt_internal_xml_tag_free(
+		          (libfwevt_internal_xml_tag_t **) &xml_tag,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+	}
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( child_tag != NULL )
+	{
+		libfwevt_internal_xml_tag_free(
+		 (libfwevt_internal_xml_tag_t **) &child_tag,
+		 NULL );
+	}
+	if( xml_tag != NULL )
+	{
+		libfwevt_internal_xml_tag_free(
+		 (libfwevt_internal_xml_tag_t **) &xml_tag,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the XML string functions with an attribute that has an empty value
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_xml_tag_xml_string_empty_attribute_value(
+     void )
+{
+	uint16_t utf16_string[ 16 ];
+	uint8_t utf8_string[ 16 ];
+
+	uint8_t expected_string[]     = "<a a=\"\"/>\n";
+	uint8_t name_data[ 4 ]        = { 'a', 0, 0, 0 };
+
+	libcerror_error_t *error      = NULL;
+	libfwevt_xml_tag_t *child_tag = NULL;
+	libfwevt_xml_tag_t *xml_tag   = NULL;
+	size_t string_index           = 0;
+	size_t string_size            = 0;
+	int result                    = 0;
+
+	/* Initialize test
+	 */
+	result = fwevt_test_xml_tag_create_with_data(
+	          &xml_tag,
+	          LIBFWEVT_XML_TAG_TYPE_NODE,
+	          name_data,
+	          4,
+	          NULL,
+	          0 );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = fwevt_test_xml_tag_create_with_data(
+	          &child_tag,
+	          LIBFWEVT_XML_TAG_TYPE_NODE,
+	          name_data,
+	          4,
+	          NULL,
+	          0 );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_tag_set_value_type(
+	          child_tag,
+	          LIBFWEVT_VALUE_TYPE_STRING_UTF16,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_tag_append_attribute(
+	          xml_tag,
+	          child_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	child_tag = NULL;
+
+	/* Test regular cases
+	 */
+	result = libfwevt_xml_tag_get_utf8_xml_string_size(
+	          xml_tag,
+	          0,
+	          &string_size,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_EQUAL_SIZE(
+	 "string_size",
+	 string_size,
+	 sizeof( expected_string ) );
+
+	result = libfwevt_xml_tag_get_utf8_xml_string_with_index(
+	          xml_tag,
+	          0,
+	          utf8_string,
+	          16,
+	          &string_index,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = memory_compare(
+	          utf8_string,
+	          expected_string,
+	          sizeof( expected_string ) );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libfwevt_xml_tag_get_utf16_xml_string_size(
+	          xml_tag,
+	          0,
+	          &string_size,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_EQUAL_SIZE(
+	 "string_size",
+	 string_size,
+	 sizeof( expected_string ) );
+
+	string_index = 0;
+
+	result = libfwevt_xml_tag_get_utf16_xml_string_with_index(
+	          xml_tag,
+	          0,
+	          utf16_string,
+	          16,
+	          &string_index,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	for( string_index = 0;
+	     string_index < sizeof( expected_string );
+	     string_index++ )
+	{
+		FWEVT_TEST_ASSERT_EQUAL_UINT16(
+		 "utf16_string[ string_index ]",
+		 utf16_string[ string_index ],
+		 (uint16_t) expected_string[ string_index ] );
+	}
+	/* Clean up
+	 */
+	result = libfwevt_internal_xml_tag_free(
+	          (libfwevt_internal_xml_tag_t **) &xml_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( child_tag != NULL )
+	{
+		libfwevt_internal_xml_tag_free(
+		 (libfwevt_internal_xml_tag_t **) &child_tag,
+		 NULL );
+	}
+	if( xml_tag != NULL )
+	{
+		libfwevt_internal_xml_tag_free(
+		 (libfwevt_internal_xml_tag_t **) &xml_tag,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the error cases of the XML tag lookup and string functions
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_xml_tag_lookup_errors(
+     void )
+{
+	uint16_t utf16_string[ 512 ];
+	uint8_t utf8_string[ 512 ];
+
+	uint16_t invalid_utf16_name[ 2 ] = { 'a', 0xd800 };
+	uint16_t long_utf16_name[ 2 ]    = { 'a', 'b' };
+	uint16_t utf16_name[ 1 ]         = { 'a' };
+	uint8_t invalid_utf8_name[ 2 ]   = { 'a', 0xc3 };
+	uint8_t long_utf8_name[ 2 ]      = { 'a', 'b' };
+	uint8_t name_data[ 6 ]           = { 'a', 0, 'b', 0, 0, 0 };
+	uint8_t odd_name_data[ 3 ]       = { 'a', 0, 'b' };
+	uint8_t utf8_name[ 1 ]           = { 'a' };
+
+	libcerror_error_t *error         = NULL;
+	libfwevt_xml_tag_t *child_tag    = NULL;
+	libfwevt_xml_tag_t *result_tag   = NULL;
+	libfwevt_xml_tag_t *xml_tag      = NULL;
+	size_t string_index              = 0;
+	int result                       = 0;
+	int test_number                  = 0;
+
+	result = fwevt_test_xml_tag_create_with_data(
+	          &xml_tag,
+	          LIBFWEVT_XML_TAG_TYPE_NODE,
+	          name_data,
+	          6,
+	          NULL,
+	          0 );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* XML tag level out of bounds, with a string that is large enough for the
+	 * indentation and a XML tag without elements
+	 */
+	result = libfwevt_xml_tag_get_utf8_xml_string_with_index(
+	          xml_tag,
+	          -1,
+	          utf8_string,
+	          512,
+	          &string_index,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_xml_tag_get_utf16_xml_string_with_index(
+	          xml_tag,
+	          -1,
+	          utf16_string,
+	          512,
+	          &string_index,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_xml_tag_get_utf8_xml_string_with_index(
+	          xml_tag,
+	          129,
+	          utf8_string,
+	          512,
+	          &string_index,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_xml_tag_get_utf16_xml_string_with_index(
+	          xml_tag,
+	          129,
+	          utf16_string,
+	          512,
+	          &string_index,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test a XML tag without a matching attribute or element name
+	 */
+	result = fwevt_test_xml_tag_create_with_data(
+	          &child_tag,
+	          LIBFWEVT_XML_TAG_TYPE_NODE,
+	          name_data,
+	          6,
+	          NULL,
+	          0 );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_tag_append_attribute(
+	          xml_tag,
+	          child_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	child_tag = NULL;
+
+	result = libfwevt_xml_tag_get_attribute_by_utf8_name(
+	          xml_tag,
+	          utf8_name,
+	          1,
+	          &result_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libfwevt_xml_tag_get_attribute_by_utf16_name(
+	          xml_tag,
+	          utf16_name,
+	          1,
+	          &result_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = fwevt_test_xml_tag_create_with_data(
+	          &child_tag,
+	          LIBFWEVT_XML_TAG_TYPE_NODE,
+	          name_data,
+	          6,
+	          NULL,
+	          0 );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_tag_append_element(
+	          xml_tag,
+	          child_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	child_tag = NULL;
+
+	result = libfwevt_xml_tag_get_element_by_utf8_name(
+	          xml_tag,
+	          utf8_name,
+	          1,
+	          &result_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libfwevt_xml_tag_get_element_by_utf16_name(
+	          xml_tag,
+	          utf16_name,
+	          1,
+	          &result_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	/* Invalid search strings
+	 */
+	result = libfwevt_xml_tag_get_attribute_by_utf8_name(
+	          xml_tag,
+	          invalid_utf8_name,
+	          2,
+	          &result_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_xml_tag_get_attribute_by_utf16_name(
+	          xml_tag,
+	          invalid_utf16_name,
+	          2,
+	          &result_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* The result argument is already set
+	 */
+	result_tag = xml_tag;
+
+	result = libfwevt_xml_tag_get_attribute_by_utf8_name(
+	          xml_tag,
+	          utf8_name,
+	          1,
+	          &result_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_xml_tag_get_attribute_by_utf16_name(
+	          xml_tag,
+	          utf16_name,
+	          1,
+	          &result_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result_tag = NULL;
+
+	/* Invalid search strings
+	 */
+	result = libfwevt_xml_tag_get_element_by_utf8_name(
+	          xml_tag,
+	          invalid_utf8_name,
+	          2,
+	          &result_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_xml_tag_get_element_by_utf16_name(
+	          xml_tag,
+	          invalid_utf16_name,
+	          2,
+	          &result_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* The result argument is already set
+	 */
+	result_tag = xml_tag;
+
+	result = libfwevt_xml_tag_get_element_by_utf8_name(
+	          xml_tag,
+	          utf8_name,
+	          1,
+	          &result_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_xml_tag_get_element_by_utf16_name(
+	          xml_tag,
+	          utf16_name,
+	          1,
+	          &result_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result_tag = NULL;
+
+	/* Unsupported flags
+	 */
+	result = libfwevt_xml_tag_set_flags(
+	          xml_tag,
+	          0x80,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_tag_free(
+	          NULL,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_tag_free(
+	          (libfwevt_internal_xml_tag_t **) &xml_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test an attribute and element that have a name that is not valid UTF-16
+	 * or that are missing
+	 */
+	for( test_number = 0;
+	     test_number < 2;
+	     test_number++ )
+	{
+		result = fwevt_test_xml_tag_create_with_data(
+		          &xml_tag,
+		          LIBFWEVT_XML_TAG_TYPE_NODE,
+		          name_data,
+		          6,
+		          NULL,
+		          0 );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		if( test_number == 0 )
+		{
+			result = fwevt_test_xml_tag_create_with_data(
+			          &child_tag,
+			          LIBFWEVT_XML_TAG_TYPE_NODE,
+			          odd_name_data,
+			          3,
+			          NULL,
+			          0 );
+
+			FWEVT_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+		}
+		result = libfwevt_xml_tag_append_attribute(
+		          xml_tag,
+		          child_tag,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		child_tag = NULL;
+
+		result = libfwevt_xml_tag_get_attribute_by_utf8_name(
+		          xml_tag,
+		          long_utf8_name,
+		          2,
+		          &result_tag,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FWEVT_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+
+		result = libfwevt_xml_tag_get_attribute_by_utf16_name(
+		          xml_tag,
+		          long_utf16_name,
+		          2,
+		          &result_tag,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FWEVT_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+
+		if( test_number == 0 )
+		{
+			result = fwevt_test_xml_tag_create_with_data(
+			          &child_tag,
+			          LIBFWEVT_XML_TAG_TYPE_NODE,
+			          odd_name_data,
+			          3,
+			          NULL,
+			          0 );
+
+			FWEVT_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+		}
+		result = libfwevt_xml_tag_append_element(
+		          xml_tag,
+		          child_tag,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		child_tag = NULL;
+
+		result = libfwevt_xml_tag_get_element_by_utf8_name(
+		          xml_tag,
+		          long_utf8_name,
+		          2,
+		          &result_tag,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FWEVT_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+
+		result = libfwevt_xml_tag_get_element_by_utf16_name(
+		          xml_tag,
+		          long_utf16_name,
+		          2,
+		          &result_tag,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FWEVT_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+
+		result = libfwevt_internal_xml_tag_free(
+		          (libfwevt_internal_xml_tag_t **) &xml_tag,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+	}
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( child_tag != NULL )
+	{
+		libfwevt_internal_xml_tag_free(
+		 (libfwevt_internal_xml_tag_t **) &child_tag,
+		 NULL );
+	}
+	if( xml_tag != NULL )
+	{
+		libfwevt_internal_xml_tag_free(
+		 (libfwevt_internal_xml_tag_t **) &xml_tag,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#if defined( HAVE_FWEVT_TEST_MEMORY )
+
+/* Tests appending to a XML tag with realloc failing
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_xml_tag_append_realloc_failures(
+     void )
+{
+	libcerror_error_t *error      = NULL;
+	libfwevt_xml_tag_t *child_tag = NULL;
+	libfwevt_xml_tag_t *xml_tag   = NULL;
+	int function_index            = 0;
+	int result                    = 0;
+	int test_number               = 0;
+
+	for( function_index = 0;
+	     function_index < 2;
+	     function_index++ )
+	{
+		result = libfwevt_xml_tag_initialize(
+		          &xml_tag,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		/* Append until the array needs to be resized
+		 */
+		for( test_number = 0;
+		     test_number < 256;
+		     test_number++ )
+		{
+			result = libfwevt_xml_tag_initialize(
+			          &child_tag,
+			          &error );
+
+			FWEVT_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+
+			fwevt_test_realloc_attempts_before_fail = 0;
+
+			if( function_index == 0 )
+			{
+				result = libfwevt_xml_tag_append_attribute(
+				          xml_tag,
+				          child_tag,
+				          &error );
+			}
+			else
+			{
+				result = libfwevt_xml_tag_append_element(
+				          xml_tag,
+				          child_tag,
+				          &error );
+			}
+			if( fwevt_test_realloc_attempts_before_fail == -1 )
+			{
+				break;
+			}
+			fwevt_test_realloc_attempts_before_fail = -1;
+
+			FWEVT_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+
+			child_tag = NULL;
+		}
+		/* The injected failure does not occur if the memory function cannot be replaced
+		 */
+		if( test_number < 256 )
+		{
+			FWEVT_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			FWEVT_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+
+		if( child_tag != NULL )
+		{
+			result = libfwevt_internal_xml_tag_free(
+			          (libfwevt_internal_xml_tag_t **) &child_tag,
+			          &error );
+
+			FWEVT_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+		}
+		result = libfwevt_internal_xml_tag_free(
+		          (libfwevt_internal_xml_tag_t **) &xml_tag,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+	}
+	return( 1 );
+
+on_error:
+	fwevt_test_realloc_attempts_before_fail = -1;
+
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( child_tag != NULL )
+	{
+		libfwevt_internal_xml_tag_free(
+		 (libfwevt_internal_xml_tag_t **) &child_tag,
+		 NULL );
+	}
+	if( xml_tag != NULL )
+	{
+		libfwevt_internal_xml_tag_free(
+		 (libfwevt_internal_xml_tag_t **) &xml_tag,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#endif /* defined( HAVE_FWEVT_TEST_MEMORY ) */
+
+/* Tests the XML tag lookup and string functions with a missing array
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_xml_tag_missing_arrays(
+     void )
+{
+	uint16_t utf16_name[ 1 ]                      = { 'a' };
+	uint8_t name_data[ 4 ]                        = { 'a', 0, 0, 0 };
+	uint8_t utf8_name[ 1 ]                        = { 'a' };
+
+	libcdata_array_t *attributes_array            = NULL;
+	libcdata_array_t *elements_array              = NULL;
+	libcerror_error_t *error                      = NULL;
+	libfwevt_internal_xml_tag_t *internal_xml_tag = NULL;
+	libfwevt_xml_tag_t *result_tag                = NULL;
+	libfwevt_xml_tag_t *xml_tag                   = NULL;
+	int result                                    = 0;
+
+	/* Initialize test
+	 */
+	result = libfwevt_xml_tag_initialize(
+	          &xml_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_tag_set_name_data(
+	          xml_tag,
+	          name_data,
+	          4,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	internal_xml_tag = (libfwevt_internal_xml_tag_t *) xml_tag;
+
+	/* Test a missing attributes array
+	 */
+	attributes_array                   = internal_xml_tag->attributes_array;
+	internal_xml_tag->attributes_array = NULL;
+
+	result = libfwevt_xml_tag_get_attribute_by_utf8_name(
+	          xml_tag,
+	          utf8_name,
+	          1,
+	          &result_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_xml_tag_get_attribute_by_utf16_name(
+	          xml_tag,
+	          utf16_name,
+	          1,
+	          &result_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = fwevt_test_xml_tag_check_xml_string_errors(
+	          xml_tag );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	internal_xml_tag->attributes_array = attributes_array;
+	attributes_array                   = NULL;
+
+	/* Test a missing elements array
+	 */
+	elements_array                   = internal_xml_tag->elements_array;
+	internal_xml_tag->elements_array = NULL;
+
+	result = libfwevt_xml_tag_get_element_by_utf8_name(
+	          xml_tag,
+	          utf8_name,
+	          1,
+	          &result_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_xml_tag_get_element_by_utf16_name(
+	          xml_tag,
+	          utf16_name,
+	          1,
+	          &result_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = fwevt_test_xml_tag_check_xml_string_errors(
+	          xml_tag );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	internal_xml_tag->elements_array = elements_array;
+	elements_array                   = NULL;
+
+	/* Clean up
+	 */
+	result = libfwevt_internal_xml_tag_free(
+	          (libfwevt_internal_xml_tag_t **) &xml_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( xml_tag != NULL )
+	{
+		if( attributes_array != NULL )
+		{
+			internal_xml_tag->attributes_array = attributes_array;
+		}
+		if( elements_array != NULL )
+		{
+			internal_xml_tag->elements_array = elements_array;
+		}
+		libfwevt_internal_xml_tag_free(
+		 (libfwevt_internal_xml_tag_t **) &xml_tag,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#endif /* defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT ) */
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -4766,6 +6246,30 @@ int main(
 	FWEVT_TEST_RUN(
 	 "libfwevt_xml_tag_comprehensive",
 	 fwevt_test_xml_tag_comprehensive );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_xml_tag_xml_string_invalid_data",
+	 fwevt_test_xml_tag_xml_string_invalid_data );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_xml_tag_xml_string_empty_attribute_value",
+	 fwevt_test_xml_tag_xml_string_empty_attribute_value );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_xml_tag_lookup_errors",
+	 fwevt_test_xml_tag_lookup_errors );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_xml_tag_missing_arrays",
+	 fwevt_test_xml_tag_missing_arrays );
+
+#if defined( HAVE_FWEVT_TEST_MEMORY )
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_xml_tag_append_realloc_failures",
+	 fwevt_test_xml_tag_append_realloc_failures );
+
+#endif /* defined( HAVE_FWEVT_TEST_MEMORY ) */
 
 #if defined( HAVE_DEBUG_OUTPUT )
 

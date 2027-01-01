@@ -35,6 +35,8 @@
 #include "fwevt_test_memory.h"
 #include "fwevt_test_unused.h"
 
+#include "../libfwevt/libfwevt_data_segment.h"
+#include "../libfwevt/libfwevt_libcdata.h"
 #include "../libfwevt/libfwevt_xml_string.h"
 #include "../libfwevt/libfwevt_xml_value.h"
 
@@ -1509,6 +1511,1388 @@ on_error:
 
 #endif /* #if defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT ) */
 
+#if defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT )
+
+/* Tests the error cases of the internal XML value string functions
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_internal_xml_value_invalid_arguments(
+     void )
+{
+	uint16_t utf16_string[ 64 ];
+	uint8_t utf8_string[ 64 ];
+	uint8_t value_data[ 4 ]               = { 1, 0, 0, 0 };
+
+	libcerror_error_t *error              = NULL;
+	libfwevt_data_segment_t *data_segment = NULL;
+	libfwevt_xml_value_t *xml_value       = NULL;
+	size_t string_index                   = 0;
+	size_t string_size                    = 0;
+	int data_segment_index                = 0;
+	int result                            = 0;
+
+	/* Initialize test
+	 */
+	result = libfwevt_xml_value_initialize(
+	          &xml_value,
+	          LIBFWEVT_VALUE_TYPE_UNSIGNED_INTEGER_32BIT,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_value_append_data_segment(
+	          xml_value,
+	          value_data,
+	          4,
+	          &data_segment_index,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_internal_xml_value_get_data_segment_with_cached_value(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          0,
+	          &data_segment,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test error cases
+	 */
+	/* Invalid arguments of the UTF-8 data segment functions
+	 */
+	result = libfwevt_internal_xml_value_get_data_segment_as_utf8_string_size(
+	          NULL,
+	          0,
+	          data_segment,
+	          &string_size,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_get_data_segment_as_utf8_string_size(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          0,
+	          NULL,
+	          &string_size,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_get_data_segment_as_utf8_string_size(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          0,
+	          data_segment,
+	          NULL,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_get_data_segment_as_utf8_string(
+	          NULL,
+	          0,
+	          data_segment,
+	          utf8_string,
+	          64,
+	          &string_index,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_get_data_segment_as_utf8_string(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          0,
+	          NULL,
+	          utf8_string,
+	          64,
+	          &string_index,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_get_data_segment_as_utf8_string(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          0,
+	          data_segment,
+	          NULL,
+	          64,
+	          &string_index,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_get_data_segment_as_utf8_string(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          0,
+	          data_segment,
+	          utf8_string,
+	          (size_t) SSIZE_MAX + 1,
+	          &string_index,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_get_data_segment_as_utf8_string(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          0,
+	          data_segment,
+	          utf8_string,
+	          64,
+	          NULL,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_get_data_as_utf8_string_size(
+	          NULL,
+	          &string_size,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Invalid arguments of the UTF-16 data segment functions
+	 */
+	result = libfwevt_internal_xml_value_get_data_segment_as_utf16_string_size(
+	          NULL,
+	          0,
+	          data_segment,
+	          &string_size,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_get_data_segment_as_utf16_string_size(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          0,
+	          NULL,
+	          &string_size,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_get_data_segment_as_utf16_string_size(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          0,
+	          data_segment,
+	          NULL,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_get_data_segment_as_utf16_string(
+	          NULL,
+	          0,
+	          data_segment,
+	          utf16_string,
+	          64,
+	          &string_index,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_get_data_segment_as_utf16_string(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          0,
+	          NULL,
+	          utf16_string,
+	          64,
+	          &string_index,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_get_data_segment_as_utf16_string(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          0,
+	          data_segment,
+	          NULL,
+	          64,
+	          &string_index,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_get_data_segment_as_utf16_string(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          0,
+	          data_segment,
+	          utf16_string,
+	          (size_t) SSIZE_MAX + 1,
+	          &string_index,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_get_data_segment_as_utf16_string(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          0,
+	          data_segment,
+	          utf16_string,
+	          64,
+	          NULL,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_get_data_as_utf16_string_size(
+	          NULL,
+	          &string_size,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Invalid arguments of the cached value function
+	 */
+	result = libfwevt_internal_xml_value_get_data_segment_with_cached_value(
+	          NULL,
+	          0,
+	          &data_segment,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_get_data_segment_with_cached_value(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          0,
+	          NULL,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Data segment index out of bounds
+	 */
+	result = libfwevt_internal_xml_value_get_data_segment_as_utf16_string(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          1,
+	          data_segment,
+	          utf16_string,
+	          64,
+	          &string_index,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libfwevt_internal_xml_value_free(
+	          (libfwevt_internal_xml_value_t **) &xml_value,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( xml_value != NULL )
+	{
+		libfwevt_internal_xml_value_free(
+		 (libfwevt_internal_xml_value_t **) &xml_value,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the XML value functions with unusual data segments
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_xml_value_data_segment_sizes(
+     void )
+{
+	uint16_t utf16_string[ 64 ];
+	uint8_t utf8_string[ 64 ];
+	uint8_t data[ 64 ];
+
+	uint8_t expected_string[ 19 ]   = "0x0000000000000000";
+	uint8_t size_data[ 8 ]          = { 0, 0, 0, 0, 0, 0, 0, 0 };
+	uint8_t value_data[ 8 ]         = { 1, 2, 3, 4, 5, 6, 7, 8 };
+	uint8_t value_types[ 9 ]        = {
+		LIBFWEVT_VALUE_TYPE_UNSIGNED_INTEGER_8BIT,
+		LIBFWEVT_VALUE_TYPE_UNSIGNED_INTEGER_16BIT,
+		LIBFWEVT_VALUE_TYPE_UNSIGNED_INTEGER_32BIT,
+		LIBFWEVT_VALUE_TYPE_UNSIGNED_INTEGER_64BIT,
+		LIBFWEVT_VALUE_TYPE_GUID,
+		LIBFWEVT_VALUE_TYPE_FILETIME,
+		LIBFWEVT_VALUE_TYPE_SYSTEMTIME,
+		LIBFWEVT_VALUE_TYPE_SIZE,
+		LIBFWEVT_VALUE_TYPE_BINARY_XML };
+
+	libcerror_error_t *error        = NULL;
+	libfwevt_xml_value_t *xml_value = NULL;
+	uint64_t value_64bit            = 0;
+	size_t string_index             = 0;
+	size_t string_size              = 0;
+	int data_segment_index          = 0;
+	int result                      = 0;
+	int test_number                 = 0;
+
+	/* Test a 64-bit size value of 0
+	 */
+	result = libfwevt_xml_value_initialize(
+	          &xml_value,
+	          LIBFWEVT_VALUE_TYPE_SIZE,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_value_append_data_segment(
+	          xml_value,
+	          size_data,
+	          8,
+	          &data_segment_index,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_internal_xml_value_get_data_as_utf8_string_size(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          &string_size,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_EQUAL_SIZE(
+	 "string_size",
+	 string_size,
+	 (size_t) 19 );
+
+	result = libfwevt_internal_xml_value_get_data_as_utf16_string_size(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          &string_size,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_EQUAL_SIZE(
+	 "string_size",
+	 string_size,
+	 (size_t) 19 );
+
+	string_index = 0;
+
+	result = libfwevt_internal_xml_value_get_data_as_utf8_string_with_index(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          utf8_string,
+	          64,
+	          &string_index,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_EQUAL_SIZE(
+	 "string_index",
+	 string_index,
+	 (size_t) 19 );
+
+	result = memory_compare(
+	          utf8_string,
+	          expected_string,
+	          19 );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	string_index = 0;
+
+	result = libfwevt_internal_xml_value_get_data_as_utf16_string_with_index(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          utf16_string,
+	          64,
+	          &string_index,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_EQUAL_SIZE(
+	 "string_index",
+	 string_index,
+	 (size_t) 19 );
+
+	for( string_index = 0;
+	     string_index < 19;
+	     string_index++ )
+	{
+		FWEVT_TEST_ASSERT_EQUAL_UINT16(
+		 "utf16_string[ string_index ]",
+		 utf16_string[ string_index ],
+		 (uint16_t) expected_string[ string_index ] );
+	}
+	result = libfwevt_internal_xml_value_free(
+	          (libfwevt_internal_xml_value_t **) &xml_value,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test an empty binary data value
+	 */
+	result = libfwevt_xml_value_initialize(
+	          &xml_value,
+	          LIBFWEVT_VALUE_TYPE_BINARY_DATA,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_value_append_data_segment(
+	          xml_value,
+	          value_data,
+	          0,
+	          &data_segment_index,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	string_index = 0;
+
+	result = libfwevt_internal_xml_value_get_data_as_utf8_string_with_index(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          utf8_string,
+	          64,
+	          &string_index,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_EQUAL_SIZE(
+	 "string_index",
+	 string_index,
+	 (size_t) 0 );
+
+	string_index = 0;
+
+	result = libfwevt_internal_xml_value_get_data_as_utf16_string_with_index(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          utf16_string,
+	          64,
+	          &string_index,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_EQUAL_SIZE(
+	 "string_index",
+	 string_index,
+	 (size_t) 0 );
+
+	/* The data segment has no data
+	 */
+	result = libfwevt_xml_value_copy_data(
+	          xml_value,
+	          data,
+	          64,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_free(
+	          (libfwevt_internal_xml_value_t **) &xml_value,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test an empty FILETIME value
+	 */
+	result = libfwevt_xml_value_initialize(
+	          &xml_value,
+	          LIBFWEVT_VALUE_TYPE_FILETIME,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_value_append_data_segment(
+	          xml_value,
+	          value_data,
+	          0,
+	          &data_segment_index,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_value_get_data_as_filetime(
+	          xml_value,
+	          &value_64bit,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_free(
+	          (libfwevt_internal_xml_value_t **) &xml_value,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test copy data with a data size that is too small
+	 */
+	result = libfwevt_xml_value_initialize(
+	          &xml_value,
+	          LIBFWEVT_VALUE_TYPE_BINARY_DATA,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_value_append_data_segment(
+	          xml_value,
+	          value_data,
+	          8,
+	          &data_segment_index,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_value_copy_data(
+	          xml_value,
+	          data,
+	          7,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_FWEVT_TEST_MEMORY ) && defined( OPTIMIZATION_DISABLED )
+
+	/* Test copy data with memcpy failing
+	 */
+	fwevt_test_memcpy_attempts_before_fail = 0;
+
+	result = libfwevt_xml_value_copy_data(
+	          xml_value,
+	          data,
+	          64,
+	          &error );
+
+	if( fwevt_test_memcpy_attempts_before_fail != -1 )
+	{
+		fwevt_test_memcpy_attempts_before_fail = -1;
+	}
+	else
+	{
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FWEVT_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_FWEVT_TEST_MEMORY ) && defined( OPTIMIZATION_DISABLED ) */
+
+	result = libfwevt_internal_xml_value_free(
+	          (libfwevt_internal_xml_value_t **) &xml_value,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test an end of string character that does not fit
+	 */
+	result = libfwevt_xml_value_initialize(
+	          &xml_value,
+	          LIBFWEVT_VALUE_TYPE_STRING_UTF16,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	string_index = 64;
+
+	result = libfwevt_internal_xml_value_get_data_as_utf8_string_with_index(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          utf8_string,
+	          64,
+	          &string_index,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	string_index = 64;
+
+	result = libfwevt_internal_xml_value_get_data_as_utf16_string_with_index(
+	          (libfwevt_internal_xml_value_t *) xml_value,
+	          utf16_string,
+	          64,
+	          &string_index,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_free(
+	          (libfwevt_internal_xml_value_t **) &xml_value,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test data sizes that are not supported by the value type and an unsupported value type
+	 */
+	for( test_number = 0;
+	     test_number < 9;
+	     test_number++ )
+	{
+		result = libfwevt_xml_value_initialize(
+		          &xml_value,
+		          value_types[ test_number ],
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		result = libfwevt_xml_value_append_data_segment(
+		          xml_value,
+		          value_data,
+		          3,
+		          &data_segment_index,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		string_index = 0;
+
+		result = libfwevt_internal_xml_value_get_data_as_utf8_string_with_index(
+		          (libfwevt_internal_xml_value_t *) xml_value,
+		          utf8_string,
+		          64,
+		          &string_index,
+		          0,
+		          LIBUNA_CODEPAGE_WINDOWS_1252,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FWEVT_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+
+		string_index = 0;
+
+		result = libfwevt_internal_xml_value_get_data_as_utf16_string_with_index(
+		          (libfwevt_internal_xml_value_t *) xml_value,
+		          utf16_string,
+		          64,
+		          &string_index,
+		          0,
+		          LIBUNA_CODEPAGE_WINDOWS_1252,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FWEVT_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+
+		result = libfwevt_internal_xml_value_free(
+		          (libfwevt_internal_xml_value_t **) &xml_value,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+	}
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( xml_value != NULL )
+	{
+		libfwevt_internal_xml_value_free(
+		 (libfwevt_internal_xml_value_t **) &xml_value,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the XML value functions with an inconsistent data size and missing data segments
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_xml_value_inconsistent_data_segments(
+     void )
+{
+	uint16_t utf16_string[ 16 ];
+	uint8_t data[ 16 ];
+	uint8_t utf8_string[ 16 ];
+	uint8_t value_data[ 4 ]                           = { 1, 2, 3, 4 };
+
+	libcdata_array_t *data_segments_array             = NULL;
+	libcerror_error_t *error                          = NULL;
+	libfwevt_data_segment_t *data_segment             = NULL;
+	libfwevt_internal_xml_value_t *internal_xml_value = NULL;
+	libfwevt_xml_value_t *xml_value                   = NULL;
+	size_t string_index                               = 0;
+	size_t string_size                                = 0;
+	int data_segment_index                            = 0;
+	int entry_index                                   = 0;
+	int result                                        = 0;
+
+	/* Initialize test
+	 */
+	result = libfwevt_xml_value_initialize(
+	          &xml_value,
+	          LIBFWEVT_VALUE_TYPE_BINARY_DATA,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	internal_xml_value = (libfwevt_internal_xml_value_t *) xml_value;
+
+	result = libfwevt_xml_value_append_data_segment(
+	          xml_value,
+	          value_data,
+	          4,
+	          &data_segment_index,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test a data size that is smaller than that of the data segments
+	 */
+	internal_xml_value->data_size = 1;
+
+	result = libfwevt_xml_value_copy_data(
+	          xml_value,
+	          data,
+	          2,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test a missing data segments array
+	 */
+	data_segments_array               = internal_xml_value->data_segments;
+	internal_xml_value->data_segments = NULL;
+
+	result = libfwevt_xml_value_copy_data(
+	          xml_value,
+	          data,
+	          4,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_get_data_as_utf8_string_size(
+	          internal_xml_value,
+	          &string_size,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_get_data_as_utf8_string_with_index(
+	          internal_xml_value,
+	          utf8_string,
+	          16,
+	          &string_index,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_get_data_as_utf16_string_size(
+	          internal_xml_value,
+	          &string_size,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_value_get_data_as_utf16_string_with_index(
+	          internal_xml_value,
+	          utf16_string,
+	          16,
+	          &string_index,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	internal_xml_value->data_segments = data_segments_array;
+	data_segments_array               = NULL;
+
+	result = libfwevt_internal_xml_value_free(
+	          (libfwevt_internal_xml_value_t **) &xml_value,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test a missing data segment in the data segments array
+	 */
+	result = libfwevt_xml_value_initialize(
+	          &xml_value,
+	          LIBFWEVT_VALUE_TYPE_BINARY_DATA,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	internal_xml_value = (libfwevt_internal_xml_value_t *) xml_value;
+
+	result = libcdata_array_append_entry(
+	          internal_xml_value->data_segments,
+	          &entry_index,
+	          NULL,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_internal_xml_value_get_data_segment_with_cached_value(
+	          internal_xml_value,
+	          0,
+	          &data_segment,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_xml_value_copy_data(
+	          xml_value,
+	          data,
+	          4,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libfwevt_internal_xml_value_free(
+	          (libfwevt_internal_xml_value_t **) &xml_value,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( xml_value != NULL )
+	{
+		if( data_segments_array != NULL )
+		{
+			internal_xml_value->data_segments = data_segments_array;
+		}
+		libfwevt_internal_xml_value_free(
+		 (libfwevt_internal_xml_value_t **) &xml_value,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#endif /* defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT ) */
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -1645,6 +3029,18 @@ int main(
 	FWEVT_TEST_RUN(
 	 "libfwevt_xml_value_comprehensive",
 	 fwevt_test_xml_value_comprehensive );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_internal_xml_value_invalid_arguments",
+	 fwevt_test_internal_xml_value_invalid_arguments );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_xml_value_data_segment_sizes",
+	 fwevt_test_xml_value_data_segment_sizes );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_xml_value_inconsistent_data_segments",
+	 fwevt_test_xml_value_inconsistent_data_segments );
 
 #if defined( HAVE_DEBUG_OUTPUT )
 

@@ -4140,6 +4140,258 @@ uint8_t fwevt_test_xml_document_data1[ 65536 ] = {
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
 
+uint8_t fwevt_test_xml_document_data2[ 805 ] = {
+	0x0f, 0x01, 0x01, 0x00, 0x0c, 0x01, 0x00, 0x00, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d,
+	0x0e, 0x0f, 0x5b, 0x02, 0x00, 0x00, 0x0f, 0x01, 0x01, 0x00, 0x41, 0xff, 0xff, 0x4f, 0x02, 0x00,
+	0x00, 0x35, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x52, 0x00, 0x00,
+	0x00, 0x15, 0x00, 0x00, 0x00, 0x06, 0x4a, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x01, 0x00, 0x08, 0x02, 0x41, 0xff, 0xff, 0x61, 0x00,
+	0x00, 0x00, 0x66, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x65, 0x00,
+	0x00, 0x00, 0x2e, 0x00, 0x00, 0x00, 0x46, 0x7b, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x01, 0x00, 0x61, 0x00, 0x00, 0x00, 0x05, 0x01, 0x01, 0x00, 0x31, 0x00, 0x06, 0x92, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x62, 0x00, 0x00, 0x00, 0x05, 0x01,
+	0x01, 0x00, 0x32, 0x00, 0x02, 0x05, 0x01, 0x01, 0x00, 0x78, 0x00, 0x09, 0xb0, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x61, 0x00, 0x70, 0x00, 0x6f, 0x00, 0x73, 0x00,
+	0x00, 0x00, 0x04, 0x01, 0xff, 0xff, 0x11, 0x00, 0x00, 0x00, 0xce, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x66, 0x00, 0x00, 0x00, 0x03, 0x01, 0xff, 0xff, 0x19, 0x00,
+	0x00, 0x00, 0xe6, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x63, 0x00,
+	0x00, 0x00, 0x02, 0x07, 0x02, 0x00, 0x63, 0x00, 0x64, 0x00, 0x04, 0x01, 0xff, 0xff, 0x2a, 0x00,
+	0x00, 0x00, 0x06, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x67, 0x00,
+	0x00, 0x00, 0x02, 0x0a, 0x18, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00,
+	0x70, 0x00, 0x69, 0x00, 0x00, 0x00, 0x0b, 0x01, 0x00, 0x79, 0x00, 0x04, 0x01, 0xff, 0xff, 0x18,
+	0x00, 0x00, 0x00, 0x37, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x73,
+	0x00, 0x30, 0x00, 0x00, 0x00, 0x02, 0x0d, 0x00, 0x00, 0x01, 0x04, 0x01, 0xff, 0xff, 0x18, 0x00,
+	0x00, 0x00, 0x56, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x73, 0x00,
+	0x31, 0x00, 0x00, 0x00, 0x02, 0x0d, 0x01, 0x00, 0x08, 0x04, 0x01, 0xff, 0xff, 0x18, 0x00, 0x00,
+	0x00, 0x75, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x73, 0x00, 0x32,
+	0x00, 0x00, 0x00, 0x02, 0x0d, 0x02, 0x00, 0x81, 0x04, 0x01, 0xff, 0xff, 0x18, 0x00, 0x00, 0x00,
+	0x94, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x73, 0x00, 0x33, 0x00,
+	0x00, 0x00, 0x02, 0x0d, 0x03, 0x00, 0x86, 0x04, 0x01, 0xff, 0xff, 0x18, 0x00, 0x00, 0x00, 0xb3,
+	0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x73, 0x00, 0x34, 0x00, 0x00,
+	0x00, 0x02, 0x0d, 0x04, 0x00, 0x21, 0x04, 0x01, 0xff, 0xff, 0x18, 0x00, 0x00, 0x00, 0xd2, 0x01,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x73, 0x00, 0x35, 0x00, 0x00, 0x00,
+	0x02, 0x0d, 0x05, 0x00, 0x0f, 0x04, 0x01, 0xff, 0xff, 0x18, 0x00, 0x00, 0x00, 0xf1, 0x01, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x73, 0x00, 0x36, 0x00, 0x00, 0x00, 0x02,
+	0x0d, 0x06, 0x00, 0x11, 0x04, 0x01, 0xff, 0xff, 0x18, 0x00, 0x00, 0x00, 0x10, 0x02, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x73, 0x00, 0x37, 0x00, 0x00, 0x00, 0x02, 0x0d,
+	0x07, 0x00, 0x12, 0x04, 0x01, 0xff, 0xff, 0x18, 0x00, 0x00, 0x00, 0x2f, 0x02, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x73, 0x00, 0x38, 0x00, 0x00, 0x00, 0x02, 0x0d, 0x08,
+	0x00, 0x13, 0x04, 0x01, 0xff, 0xff, 0x18, 0x00, 0x00, 0x00, 0x4e, 0x02, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x73, 0x00, 0x39, 0x00, 0x00, 0x00, 0x02, 0x0d, 0x09, 0x00,
+	0x82, 0x04, 0x01, 0xff, 0xff, 0x16, 0x00, 0x00, 0x00, 0x6d, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x01, 0x00, 0x6f, 0x00, 0x00, 0x00, 0x02, 0x0e, 0x0a, 0x00, 0x00, 0x04, 0x04,
+	0x00, 0x0b, 0x00, 0x00, 0x00, 0x06, 0x00, 0x01, 0x00, 0x04, 0x00, 0x08, 0x00, 0x08, 0x00, 0x81,
+	0x00, 0x04, 0x00, 0x86, 0x00, 0x24, 0x00, 0x21, 0x00, 0x10, 0x00, 0x0f, 0x00, 0x08, 0x00, 0x11,
+	0x00, 0x10, 0x00, 0x12, 0x00, 0x0c, 0x00, 0x13, 0x00, 0x04, 0x00, 0x82, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x61, 0x00, 0x20, 0x00, 0x62, 0x00, 0x07, 0x00, 0x00, 0x00, 0x63, 0x00, 0x00, 0x00, 0x64,
+	0x00, 0x00, 0x00, 0x01, 0x00, 0x02, 0x00, 0x0f, 0x01, 0x01, 0x00, 0x01, 0xff, 0xff, 0x18, 0x00,
+	0x00, 0x00, 0xd6, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x6e, 0x00,
+	0x00, 0x00, 0x02, 0x05, 0x01, 0x01, 0x00, 0x76, 0x00, 0x04, 0x00, 0x00, 0x01, 0x02, 0x03, 0x04,
+	0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x00, 0x80, 0x3e, 0xd5, 0xde,
+	0xb1, 0x9d, 0x01, 0xe4, 0x07, 0x01, 0x00, 0x03, 0x00, 0x02, 0x00, 0x03, 0x00, 0x04, 0x00, 0x05,
+	0x00, 0x06, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x05, 0x12, 0x00, 0x00, 0x00, 0x65,
+	0x00, 0x66, 0x00, 0x00, 0x00 };
+
+uint8_t fwevt_test_xml_document_data2_xml_string[] =
+	"<R p=\"7\">\n"
+	"  <e a=\"1\" b=\"2\">x'</e>\n"
+	"  <f/>\n"
+	"  <![CDATA[cd]]>\n"
+	"  <g>\n"
+	"    <?pi y?>\n"
+	"  </g>\n"
+	"  <s0>a b</s0>\n"
+	"  <s1>7</s1>\n"
+	"  <s2>c</s2>\n"
+	"  <s2>d</s2>\n"
+	"  <s3>1</s3>\n"
+	"  <s3>2</s3>\n"
+	"  <s4>\n"
+	"    <n>v</n>\n"
+	"  </s4>\n"
+	"  <s5>{03020100-0504-0706-0809-0A0B0C0D0E0F}</s5>\n"
+	"  <s6>1970-01-01T00:00:00.000000000Z</s6>\n"
+	"  <s7>2020-01-02T03:04:05.006000000Z</s7>\n"
+	"  <s8>S-1-5-18</s8>\n"
+	"  <s9>e</s9>\n"
+	"  <s9>f</s9>\n"
+	"</R>\n";
+
+uint8_t fwevt_test_xml_document_data3[ 177 ] = {
+	0x0f, 0x01, 0x01, 0x00, 0x0c, 0x01, 0x00, 0x00, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d,
+	0x0e, 0x0f, 0x3b, 0x00, 0x00, 0x00, 0x0f, 0x01, 0x01, 0x00, 0x01, 0xff, 0xff, 0x2f, 0x00, 0x00,
+	0x00, 0x35, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x52, 0x00, 0x00,
+	0x00, 0x02, 0x01, 0xff, 0xff, 0x16, 0x00, 0x00, 0x00, 0x4d, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x01, 0x00, 0x73, 0x00, 0x00, 0x00, 0x02, 0x0d, 0x00, 0x00, 0x04, 0x04, 0x04,
+	0x00, 0x01, 0x00, 0x00, 0x00, 0x46, 0x00, 0x84, 0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+	0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+	0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+	0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+	0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x00,
+	0x00 };
+
+uint8_t fwevt_test_xml_document_data4[ 109 ] = {
+	0x0f, 0x01, 0x01, 0x00, 0x0c, 0x01, 0x00, 0x00, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d,
+	0x0e, 0x0f, 0x3b, 0x00, 0x00, 0x00, 0x0f, 0x01, 0x01, 0x00, 0x01, 0xff, 0xff, 0x2f, 0x00, 0x00,
+	0x00, 0x35, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x52, 0x00, 0x00,
+	0x00, 0x02, 0x01, 0xff, 0xff, 0x16, 0x00, 0x00, 0x00, 0x4d, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x01, 0x00, 0x73, 0x00, 0x00, 0x00, 0x02, 0x0d, 0x00, 0x00, 0x04, 0x04, 0x04,
+	0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x84, 0x00, 0x01, 0x01, 0x00, 0x00 };
+
+uint8_t fwevt_test_xml_document_data5[ 105 ] = {
+	0x0f, 0x01, 0x01, 0x00, 0x0c, 0x01, 0x00, 0x00, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d,
+	0x0e, 0x0f, 0x22, 0x00, 0x00, 0x00, 0x0f, 0x01, 0x01, 0x00, 0x01, 0xff, 0xff, 0x16, 0x00, 0x00,
+	0x00, 0x35, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x52, 0x00, 0x00,
+	0x00, 0x02, 0x0e, 0x00, 0x00, 0x21, 0x04, 0x00, 0x01, 0x00, 0x00, 0x00, 0x17, 0x00, 0x21, 0x00,
+	0x0f, 0x01, 0x01, 0x00, 0x0c, 0x01, 0x00, 0x00, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x00, 0x01, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
+uint8_t fwevt_test_xml_document_data6[ 69 ] = {
+	0x0f, 0x01, 0x01, 0x00, 0x0c, 0x01, 0x00, 0x00, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d,
+	0x0e, 0x0f, 0x0f, 0x00, 0x00, 0x00, 0x0f, 0x01, 0x01, 0x00, 0x01, 0xff, 0xff, 0x11, 0x00, 0x00,
+	0x00, 0x35, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x52, 0x00, 0x00,
+	0x00, 0x03, 0x00, 0x00, 0x00 };
+
+uint8_t fwevt_test_xml_document_data7[ 85 ] = {
+	0x0f, 0x01, 0x01, 0x00, 0x0c, 0x01, 0x00, 0x00, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d,
+	0x0e, 0x0f, 0x22, 0x00, 0x00, 0x00, 0x0f, 0x01, 0x01, 0x00, 0x01, 0xff, 0xff, 0x16, 0x00, 0x00,
+	0x00, 0x35, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x52, 0x00, 0x00,
+	0x00, 0x02, 0x0d, 0x00, 0x00, 0x01, 0x04, 0x00, 0x01, 0x00, 0x00, 0x00, 0x03, 0x00, 0x01, 0x00,
+	0x61, 0x00, 0x62, 0x00, 0x00 };
+
+uint8_t fwevt_test_xml_document_data8[ 50 ] = {
+	0x0f, 0x01, 0x01, 0x00, 0x01, 0xff, 0xff, 0x23, 0x00, 0x00, 0x00, 0x0f, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x52, 0x00, 0x00, 0x00, 0x02, 0x09, 0x21, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0xdc, 0x00, 0x00, 0x04, 0x00, 0x00,
+	0x00, 0x00 };
+
+uint8_t fwevt_test_xml_document_data9[ 40 ] = {
+	0x0f, 0x01, 0x01, 0x00, 0x01, 0xff, 0xff, 0x12, 0x00, 0x00, 0x00, 0x0f, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x52, 0x00, 0x00, 0x00, 0x02, 0x08, 0x41, 0x00, 0x04,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
+uint8_t fwevt_test_xml_document_data10[ 1621 ] = {
+	0x0f, 0x01, 0x01, 0x00, 0x0c, 0x01, 0x00, 0x00, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d,
+	0x0e, 0x0f, 0xdf, 0x05, 0x00, 0x00, 0x0f, 0x01, 0x01, 0x00, 0x41, 0xff, 0xff, 0xd3, 0x05, 0x00,
+	0x00, 0x35, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x52, 0x00, 0x00,
+	0x00, 0xbe, 0x05, 0x00, 0x00, 0x46, 0x4a, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x5f, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46,
+	0x74, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00,
+	0x0d, 0x00, 0x00, 0x04, 0x46, 0x89, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01,
+	0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x9e, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0xb3,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d,
+	0x00, 0x00, 0x04, 0x46, 0xc8, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00,
+	0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0xdd, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0xf2, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00,
+	0x00, 0x04, 0x46, 0x07, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70,
+	0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x1c, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x31, 0x01, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00,
+	0x04, 0x46, 0x46, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00,
+	0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x5b, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x70, 0x01, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04,
+	0x46, 0x85, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00,
+	0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x9a, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0xaf, 0x01, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46,
+	0xc4, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00,
+	0x0d, 0x00, 0x00, 0x04, 0x46, 0xd9, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01,
+	0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0xee, 0x01, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x03,
+	0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d,
+	0x00, 0x00, 0x04, 0x46, 0x18, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00,
+	0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x2d, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x42, 0x02,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00,
+	0x00, 0x04, 0x46, 0x57, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70,
+	0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x6c, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x81, 0x02, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00,
+	0x04, 0x46, 0x96, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00,
+	0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0xab, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0xc0, 0x02, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04,
+	0x46, 0xd5, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00,
+	0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0xea, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0xff, 0x02, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46,
+	0x14, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00,
+	0x0d, 0x00, 0x00, 0x04, 0x46, 0x29, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01,
+	0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x3e, 0x03, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x53,
+	0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d,
+	0x00, 0x00, 0x04, 0x46, 0x68, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00,
+	0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x7d, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x92, 0x03,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00,
+	0x00, 0x04, 0x46, 0xa7, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70,
+	0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0xbc, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0xd1, 0x03, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00,
+	0x04, 0x46, 0xe6, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00,
+	0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0xfb, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x10, 0x04, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04,
+	0x46, 0x25, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00,
+	0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x3a, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x4f, 0x04, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46,
+	0x64, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00,
+	0x0d, 0x00, 0x00, 0x04, 0x46, 0x79, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01,
+	0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x8e, 0x04, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0xa3,
+	0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d,
+	0x00, 0x00, 0x04, 0x46, 0xb8, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00,
+	0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0xcd, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0xe2, 0x04,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00,
+	0x00, 0x04, 0x46, 0xf7, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70,
+	0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x0c, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x21, 0x05, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00,
+	0x04, 0x46, 0x36, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00,
+	0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x4b, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x60, 0x05, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04,
+	0x46, 0x75, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00,
+	0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x8a, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x9f, 0x05, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46,
+	0xb4, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00,
+	0x0d, 0x00, 0x00, 0x04, 0x46, 0xc9, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01,
+	0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0xde, 0x05, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x06, 0xf3,
+	0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d,
+	0x00, 0x00, 0x04, 0x03, 0x00, 0x01, 0x00, 0x00, 0x00, 0x46, 0x00, 0x84, 0x00, 0x01, 0x01, 0x01,
+	0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+	0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+	0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+	0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+	0x01, 0x01, 0x01, 0x00, 0x00 };
+
+uint8_t fwevt_test_xml_document_data11[ 145 ] = {
+	0x0f, 0x01, 0x01, 0x00, 0x0c, 0x01, 0x00, 0x00, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d,
+	0x0e, 0x0f, 0x5f, 0x00, 0x00, 0x00, 0x0f, 0x01, 0x01, 0x00, 0x41, 0xff, 0xff, 0x53, 0x00, 0x00,
+	0x00, 0x35, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x52, 0x00, 0x00,
+	0x00, 0x3e, 0x00, 0x00, 0x00, 0x46, 0x4a, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x01, 0x00, 0x70, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x04, 0x46, 0x5f, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x71, 0x00, 0x00, 0x00, 0x05, 0x01, 0x01, 0x00, 0x76,
+	0x00, 0x06, 0x76, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x72, 0x00,
+	0x00, 0x00, 0x10, 0x03, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x84, 0x00, 0x01, 0x01, 0x00,
+	0x00 };
+
 /* Tests the libfwevt_xml_document_initialize function
  * Returns 1 if successful or 0 if not
  */
@@ -6238,6 +6490,2143 @@ on_error:
 
 #endif /* defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT ) */
 
+/* Tests the libfwevt_xml_document_read function with various value types
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_xml_document_read_values(
+     void )
+{
+	uint16_t utf16_string[ 512 ];
+	uint8_t utf8_string[ 512 ];
+
+	libcerror_error_t *error              = NULL;
+	libfwevt_xml_document_t *xml_document = NULL;
+	size_t string_index                   = 0;
+	size_t string_size                    = 0;
+	int result                            = 0;
+
+	/* Initialize test
+	 */
+	result = libfwevt_xml_document_initialize(
+	          &xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases
+	 */
+	result = libfwevt_xml_document_read(
+	          xml_document,
+	          fwevt_test_xml_document_data2,
+	          sizeof( fwevt_test_xml_document_data2 ),
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          LIBFWEVT_XML_DOCUMENT_READ_FLAG_HAS_DATA_OFFSETS,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libfwevt_xml_document_get_utf8_xml_string_size(
+	          xml_document,
+	          &string_size,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_EQUAL_SIZE(
+	 "string_size",
+	 string_size,
+	 sizeof( fwevt_test_xml_document_data2_xml_string ) );
+
+	result = libfwevt_xml_document_get_utf8_xml_string(
+	          xml_document,
+	          utf8_string,
+	          512,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = memory_compare(
+	          utf8_string,
+	          fwevt_test_xml_document_data2_xml_string,
+	          sizeof( fwevt_test_xml_document_data2_xml_string ) );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libfwevt_xml_document_get_utf16_xml_string_size(
+	          xml_document,
+	          &string_size,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_EQUAL_SIZE(
+	 "string_size",
+	 string_size,
+	 sizeof( fwevt_test_xml_document_data2_xml_string ) );
+
+	result = libfwevt_xml_document_get_utf16_xml_string(
+	          xml_document,
+	          utf16_string,
+	          512,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	for( string_index = 0;
+	     string_index < sizeof( fwevt_test_xml_document_data2_xml_string );
+	     string_index++ )
+	{
+		FWEVT_TEST_ASSERT_EQUAL_UINT16(
+		 "utf16_string[ string_index ]",
+		 utf16_string[ string_index ],
+		 (uint16_t) fwevt_test_xml_document_data2_xml_string[ string_index ] );
+	}
+	/* Test every string size that is too small
+	 */
+	for( string_index = 0;
+	     string_index < sizeof( fwevt_test_xml_document_data2_xml_string );
+	     string_index++ )
+	{
+		result = libfwevt_xml_document_get_utf8_xml_string(
+		          xml_document,
+		          utf8_string,
+		          string_index,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FWEVT_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+
+		result = libfwevt_xml_document_get_utf16_xml_string(
+		          xml_document,
+		          utf16_string,
+		          string_index,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FWEVT_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	/* Clean up
+	 */
+	result = libfwevt_xml_document_free(
+	          &xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	FWEVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( xml_document != NULL )
+	{
+		libfwevt_xml_document_free(
+		 &xml_document,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libfwevt_xml_document_read function with damaged data
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_xml_document_read_damaged_data(
+     void )
+{
+	/* Offset, size and byte value of the damage
+	 */
+	int damage[ 38 ][ 3 ] = {
+		/* Invalid token type at the start of the document
+		 */
+		{ 0, 1, 0x10 },
+		/* Invalid token type after the fragment header
+		 */
+		{ 1, 4, 0xff },
+		/* Template definition data offset that does not point to a template definition
+		 */
+		{ 8, 4, 0x01 },
+		/* Invalid token type at the start of the template definition
+		 */
+		{ 38, 1, 0x10 },
+		/* Invalid token type after the template fragment header
+		 */
+		{ 39, 4, 0x01 },
+		/* Invalid token type in the template fragment header
+		 */
+		{ 39, 4, 0xff },
+		/* Invalid token type in the attribute list
+		 */
+		{ 69, 1, 0x10 },
+		/* Invalid token type as attribute value
+		 */
+		{ 78, 4, 0x01 },
+		/* Invalid token type in the element content
+		 */
+		{ 91, 1, 0x10 },
+		/* Optional substitution with an invalid template value
+		 */
+		{ 135, 1, 0x0e },
+		/* Invalid token type at the end of the template definition
+		 */
+		{ 640, 1, 0x10 },
+		/* Invalid token type at the start of a binary XML template value
+		 */
+		{ 641, 1, 0x06 },
+		/* Invalid element name offset in a binary XML template value
+		 */
+		{ 641, 1, 0x0a },
+		/* Unsupported token type at the start of the document
+		 */
+		{ 0, 1, 0x01 },
+		/* Template definition data offset beyond the data
+		 */
+		{ 8, 4, 0xff },
+		/* Data too small for the template definition header
+		 */
+		{ 11, 1, 0x03 },
+		/* Template definition data size larger than the data
+		 */
+		{ 7, 4, 0x00 },
+		/* Template instance replaced by an element with an invalid name offset
+		 */
+		{ 1, 4, 0x01 },
+		/* Element size smaller than its sub tokens
+		 */
+		{ 43, 4, 0x01 },
+		/* Element size larger than its sub tokens
+		 */
+		{ 43, 4, 0xff },
+		/* Attribute list size larger than the data
+		 */
+		{ 56, 4, 0x02 },
+		/* Attribute list size smaller than the attribute
+		 */
+		{ 62, 4, 0x01 },
+		/* Attribute name offset before the attribute
+		 */
+		{ 70, 1, 0x4f },
+		/* Entity name offset before the entity reference
+		 */
+		{ 91, 1, 0x09 },
+		/* PI name offset before the PI target
+		 */
+		{ 91, 1, 0x0a },
+		/* Substitution identifier without a template value
+		 */
+		{ 34, 1, 0x07 },
+		/* Value token after an array substitution
+		 */
+		{ 392, 1, 0x05 },
+		/* CDATA section after an array substitution
+		 */
+		{ 392, 1, 0x07 },
+		/* Character reference after an array substitution
+		 */
+		{ 392, 1, 0x08 },
+		/* Entity reference after an array substitution
+		 */
+		{ 392, 1, 0x09 },
+		/* PI target after an array substitution
+		 */
+		{ 392, 1, 0x0a },
+		/* Template definition without end of file token
+		 */
+		{ 640, 1, 0x01 },
+		/* Unsupported token type in a binary XML template value
+		 */
+		{ 641, 1, 0x05 },
+		/* UTF-16 string value with an odd data size
+		 */
+		{ 645, 1, 0x01 },
+		/* Value data size that does not match the value type
+		 */
+		{ 646, 4, 0x00 },
+		/* Array item size larger than the value data
+		 */
+		{ 647, 1, 0x8f },
+		/* UTF-16 string array value with a data size of 1
+		 */
+		{ 652, 2, 0x01 },
+		/* Array offset beyond the value data
+		 */
+		{ 653, 1, 0x03 } };
+
+	uint8_t data[ sizeof( fwevt_test_xml_document_data2 ) ];
+
+	libcerror_error_t *error              = NULL;
+	libfwevt_xml_document_t *xml_document = NULL;
+	int result                            = 0;
+	int test_number                       = 0;
+
+	for( test_number = 0;
+	     test_number <= 38;
+	     test_number++ )
+	{
+		memory_copy(
+		 data,
+		 fwevt_test_xml_document_data2,
+		 sizeof( fwevt_test_xml_document_data2 ) );
+
+		result = libfwevt_xml_document_initialize(
+		          &xml_document,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		if( test_number < 38 )
+		{
+			memory_set(
+			 &( data[ damage[ test_number ][ 0 ] ] ),
+			 damage[ test_number ][ 2 ],
+			 damage[ test_number ][ 1 ] );
+
+			result = libfwevt_xml_document_read(
+			          xml_document,
+			          data,
+			          sizeof( fwevt_test_xml_document_data2 ),
+			          0,
+			          LIBUNA_CODEPAGE_WINDOWS_1252,
+			          LIBFWEVT_XML_DOCUMENT_READ_FLAG_HAS_DATA_OFFSETS,
+			          &error );
+		}
+		else
+		{
+			/* Data that ends in the template values
+			 */
+			result = libfwevt_xml_document_read(
+			          xml_document,
+			          data,
+			          603,
+			          0,
+			          LIBUNA_CODEPAGE_WINDOWS_1252,
+			          LIBFWEVT_XML_DOCUMENT_READ_FLAG_HAS_DATA_OFFSETS,
+			          &error );
+		}
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FWEVT_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+
+		result = libfwevt_xml_document_free(
+		          &xml_document,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+	}
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( xml_document != NULL )
+	{
+		libfwevt_xml_document_free(
+		 &xml_document,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libfwevt_xml_document_read function with array values
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_xml_document_read_array_values(
+     void )
+{
+	uint8_t expected_string[]             = "<R>\n  <s>1</s>\n  <s>1</s>\n</R>\n";
+	uint8_t utf8_string[ 64 ];
+
+	libcerror_error_t *error              = NULL;
+	libfwevt_xml_document_t *xml_document = NULL;
+	int result                            = 0;
+
+	/* Initialize test
+	 */
+	result = libfwevt_xml_document_initialize(
+	          &xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test an element is repeated for every value in the array
+	 */
+	result = libfwevt_xml_document_read(
+	          xml_document,
+	          fwevt_test_xml_document_data4,
+	          sizeof( fwevt_test_xml_document_data4 ),
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          LIBFWEVT_XML_DOCUMENT_READ_FLAG_HAS_DATA_OFFSETS,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_document_get_utf8_xml_string(
+	          xml_document,
+	          utf8_string,
+	          64,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = memory_compare(
+	          utf8_string,
+	          expected_string,
+	          sizeof( expected_string ) );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	/* Test error cases
+	 */
+
+	/* Root XML tag already set
+	 */
+	result = libfwevt_xml_document_read(
+	          xml_document,
+	          fwevt_test_xml_document_data4,
+	          sizeof( fwevt_test_xml_document_data4 ),
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          LIBFWEVT_XML_DOCUMENT_READ_FLAG_HAS_DATA_OFFSETS,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_xml_document_free(
+	          &xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_document_initialize(
+	          &xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Unsupported flags
+	 */
+	result = libfwevt_xml_document_read(
+	          xml_document,
+	          fwevt_test_xml_document_data4,
+	          sizeof( fwevt_test_xml_document_data4 ),
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          0x80,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Number of array values exceeds the maximum
+	 */
+	result = libfwevt_xml_document_read(
+	          xml_document,
+	          fwevt_test_xml_document_data3,
+	          sizeof( fwevt_test_xml_document_data3 ),
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          LIBFWEVT_XML_DOCUMENT_READ_FLAG_HAS_DATA_OFFSETS,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libfwevt_xml_document_free(
+	          &xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( xml_document != NULL )
+	{
+		libfwevt_xml_document_free(
+		 &xml_document,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libfwevt_xml_document_read function with template instances
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_xml_document_read_template_definitions(
+     void )
+{
+	uint8_t expected_string[]             = "<R/>\n";
+	uint8_t utf8_string[ 16 ];
+
+	libcerror_error_t *error              = NULL;
+	libfwevt_xml_document_t *xml_document = NULL;
+	int result                            = 0;
+
+	/* Initialize test
+	 */
+	result = libfwevt_xml_document_initialize(
+	          &xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test a template instance that refers to an earlier template definition
+	 */
+	result = libfwevt_xml_document_read(
+	          xml_document,
+	          fwevt_test_xml_document_data5,
+	          sizeof( fwevt_test_xml_document_data5 ),
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          LIBFWEVT_XML_DOCUMENT_READ_FLAG_HAS_DATA_OFFSETS,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_document_get_utf8_xml_string(
+	          xml_document,
+	          utf8_string,
+	          16,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = memory_compare(
+	          utf8_string,
+	          expected_string,
+	          sizeof( expected_string ) );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libfwevt_xml_document_free(
+	          &xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test error cases
+	 */
+	result = libfwevt_xml_document_initialize(
+	          &xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Template definition data size smaller than the template definition
+	 */
+	result = libfwevt_xml_document_read(
+	          xml_document,
+	          fwevt_test_xml_document_data6,
+	          sizeof( fwevt_test_xml_document_data6 ),
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          LIBFWEVT_XML_DOCUMENT_READ_FLAG_HAS_DATA_OFFSETS,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_xml_document_free(
+	          &xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_document_initialize(
+	          &xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* UTF-16 string template value with an odd data size
+	 */
+	result = libfwevt_xml_document_read(
+	          xml_document,
+	          fwevt_test_xml_document_data7,
+	          sizeof( fwevt_test_xml_document_data7 ),
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          LIBFWEVT_XML_DOCUMENT_READ_FLAG_HAS_DATA_OFFSETS,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libfwevt_xml_document_free(
+	          &xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( xml_document != NULL )
+	{
+		libfwevt_xml_document_free(
+		 &xml_document,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libfwevt_xml_document_read function with invalid content
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_xml_document_read_invalid_content(
+     void )
+{
+	/* An entity name that is not valid UTF-16
+	 * A character reference that does not fit in the element size
+	 * More attributes with an array substitution than the maximum number of values
+	 * A value attribute after an attribute with an array substitution
+	 */
+	const uint8_t *data[ 4 ]              = {
+		fwevt_test_xml_document_data8,
+		fwevt_test_xml_document_data9,
+		fwevt_test_xml_document_data10,
+		fwevt_test_xml_document_data11 };
+
+	size_t data_size[ 4 ]                 = {
+		sizeof( fwevt_test_xml_document_data8 ),
+		sizeof( fwevt_test_xml_document_data9 ),
+		sizeof( fwevt_test_xml_document_data10 ),
+		sizeof( fwevt_test_xml_document_data11 ) };
+
+	libcerror_error_t *error              = NULL;
+	libfwevt_xml_document_t *xml_document = NULL;
+	int result                            = 0;
+	int test_number                       = 0;
+
+	for( test_number = 0;
+	     test_number < 4;
+	     test_number++ )
+	{
+		result = libfwevt_xml_document_initialize(
+		          &xml_document,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		result = libfwevt_xml_document_read(
+		          xml_document,
+		          data[ test_number ],
+		          data_size[ test_number ],
+		          0,
+		          LIBUNA_CODEPAGE_WINDOWS_1252,
+		          LIBFWEVT_XML_DOCUMENT_READ_FLAG_HAS_DATA_OFFSETS,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FWEVT_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+
+		result = libfwevt_xml_document_free(
+		          &xml_document,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+	}
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( xml_document != NULL )
+	{
+		libfwevt_xml_document_free(
+		 &xml_document,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#if defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT )
+
+/* Replaces a XML tag by a new one without a name, value, attributes or elements
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_xml_document_reset_xml_tag(
+     libfwevt_xml_tag_t **xml_tag )
+{
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	result = libfwevt_internal_xml_tag_free(
+	          (libfwevt_internal_xml_tag_t **) xml_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_tag_initialize(
+	          xml_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the error cases of the character reference reader
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_xml_document_read_character_reference_errors(
+     void )
+{
+	uint8_t character_reference_data[ 4 ] = { 0x08, 0x41, 0x00, 0x00 };
+
+	libcerror_error_t *error              = NULL;
+	libfwevt_xml_document_t *xml_document = NULL;
+	libfwevt_xml_tag_t *xml_tag           = NULL;
+	libfwevt_xml_token_t *xml_token       = NULL;
+	int result                            = 0;
+
+	result = libfwevt_xml_document_initialize(
+	          &xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_token_initialize(
+	          &xml_token,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_tag_initialize(
+	          &xml_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* The reader requires the token type of an entity reference
+	 */
+	xml_token->type = LIBFWEVT_XML_TOKEN_ENTITY_REFERENCE;
+
+#if defined( HAVE_FWEVT_TEST_MEMORY )
+
+	/* Test the character reference reader with malloc failing
+	 */
+	fwevt_test_malloc_attempts_before_fail = 0;
+
+	result = libfwevt_xml_document_read_character_reference(
+	          (libfwevt_internal_xml_document_t *) xml_document,
+	          xml_token,
+	          character_reference_data,
+	          4,
+	          0,
+	          xml_tag,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	if( fwevt_test_malloc_attempts_before_fail != -1 )
+	{
+		fwevt_test_malloc_attempts_before_fail = -1;
+
+		if( error != NULL )
+		{
+			libcerror_error_free(
+			 &error );
+		}
+	}
+	else
+	{
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FWEVT_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	result = fwevt_test_xml_document_reset_xml_tag(
+	          &xml_tag );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+#endif /* defined( HAVE_FWEVT_TEST_MEMORY ) */
+
+	result = libfwevt_xml_tag_set_value_type(
+	          xml_tag,
+	          LIBFWEVT_VALUE_TYPE_UNSIGNED_INTEGER_32BIT,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Character reference in an XML tag that has a value of another type
+	 */
+	result = libfwevt_xml_document_read_character_reference(
+	          (libfwevt_internal_xml_document_t *) xml_document,
+	          xml_token,
+	          character_reference_data,
+	          4,
+	          0,
+	          xml_tag,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_internal_xml_tag_free(
+	          (libfwevt_internal_xml_tag_t **) &xml_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_token_free(
+	          &xml_token,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_document_free(
+	          &xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( xml_tag != NULL )
+	{
+		libfwevt_internal_xml_tag_free(
+		 (libfwevt_internal_xml_tag_t **) &xml_tag,
+		 NULL );
+	}
+	if( xml_token != NULL )
+	{
+		libfwevt_xml_token_free(
+		 &xml_token,
+		 NULL );
+	}
+	if( xml_document != NULL )
+	{
+		libfwevt_xml_document_free(
+		 &xml_document,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#endif /* defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT ) */
+
+#if defined( HAVE_FWEVT_TEST_MEMORY )
+
+/* Tests reading and formatting a XML document with memory allocation functions failing
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_xml_document_memory_failures(
+     void )
+{
+	uint16_t utf16_string[ 512 ];
+	uint8_t utf8_string[ 512 ];
+
+	int *attempts_before_fail[]           = {
+#if defined( OPTIMIZATION_DISABLED )
+		&fwevt_test_memcpy_attempts_before_fail,
+		&fwevt_test_memset_attempts_before_fail,
+#endif
+		&fwevt_test_malloc_attempts_before_fail,
+		&fwevt_test_realloc_attempts_before_fail };
+
+	libcerror_error_t *error              = NULL;
+	libfwevt_xml_document_t *xml_document = NULL;
+	size_t string_size                    = 0;
+	int function_index                    = 0;
+	int has_failed                        = 0;
+	int number_of_functions               = (int) ( sizeof( attempts_before_fail ) / sizeof( int * ) );
+	int result                            = 0;
+	int test_number                       = 0;
+
+	for( function_index = 0;
+	     function_index < number_of_functions;
+	     function_index++ )
+	{
+		/* Fail every call of the memory function in turn until all calls succeed
+		 */
+		test_number = 0;
+
+		do
+		{
+			result = libfwevt_xml_document_initialize(
+			          &xml_document,
+			          &error );
+
+			FWEVT_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+
+			*( attempts_before_fail[ function_index ] ) = test_number++;
+
+			result = libfwevt_xml_document_read(
+			          xml_document,
+			          fwevt_test_xml_document_data2,
+			          sizeof( fwevt_test_xml_document_data2 ),
+			          0,
+			          LIBUNA_CODEPAGE_WINDOWS_1252,
+			          LIBFWEVT_XML_DOCUMENT_READ_FLAG_HAS_DATA_OFFSETS,
+			          &error );
+
+			if( result == 1 )
+			{
+				result = libfwevt_xml_document_get_utf8_xml_string_size(
+				          xml_document,
+				          &string_size,
+				          &error );
+			}
+			if( result == 1 )
+			{
+				result = libfwevt_xml_document_get_utf8_xml_string(
+				          xml_document,
+				          utf8_string,
+				          512,
+				          &error );
+			}
+			if( result == 1 )
+			{
+				result = libfwevt_xml_document_get_utf16_xml_string_size(
+				          xml_document,
+				          &string_size,
+				          &error );
+			}
+			if( result == 1 )
+			{
+				result = libfwevt_xml_document_get_utf16_xml_string(
+				          xml_document,
+				          utf16_string,
+				          512,
+				          &error );
+			}
+			has_failed = ( *( attempts_before_fail[ function_index ] ) == -1 );
+
+			*( attempts_before_fail[ function_index ] ) = -1;
+
+			if( has_failed != 0 )
+			{
+				FWEVT_TEST_ASSERT_EQUAL_INT(
+				 "result",
+				 result,
+				 -1 );
+
+				FWEVT_TEST_ASSERT_IS_NOT_NULL(
+				 "error",
+				 error );
+
+				libcerror_error_free(
+				 &error );
+			}
+			else
+			{
+				FWEVT_TEST_ASSERT_EQUAL_INT(
+				 "result",
+				 result,
+				 1 );
+
+				FWEVT_TEST_ASSERT_IS_NULL(
+				 "error",
+				 error );
+			}
+			result = libfwevt_xml_document_free(
+			          &xml_document,
+			          &error );
+
+			FWEVT_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+		}
+		while( has_failed != 0 );
+	}
+	return( 1 );
+
+on_error:
+	for( function_index = 0;
+	     function_index < number_of_functions;
+	     function_index++ )
+	{
+		*( attempts_before_fail[ function_index ] ) = -1;
+	}
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( xml_document != NULL )
+	{
+		libfwevt_xml_document_free(
+		 &xml_document,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#endif /* defined( HAVE_FWEVT_TEST_MEMORY ) */
+
+#if defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT )
+
+/* Tests the internal readers with data that is too small
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_xml_document_internal_truncated_data(
+     void )
+{
+	uint8_t attribute_short[ 3 ] = {
+		0x06, 0x00, 0x00 };
+	uint8_t attribute_no_offset[ 5 ] = {
+		0x06, 0x00, 0x00, 0x00, 0x00 };
+	uint8_t attribute_bad_value[ 12 ] = {
+		0x06, 0x00, 0x00, 0x01, 0x00, 0x6e, 0x00, 0x00,
+		0x00, 0x10, 0x00, 0x00 };
+	uint8_t element_no_attributes[ 17 ] = {
+		0x41, 0x0a, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01,
+		0x00, 0x6e, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00 };
+	uint8_t element_no_name_offset[ 9 ] = {
+		0x01, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00 };
+	uint8_t element_bad_close[ 17 ] = {
+		0x01, 0x09, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01,
+		0x00, 0x6e, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00,
+		0x00 };
+	uint8_t element_bad_child[ 18 ] = {
+		0x01, 0x0a, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01,
+		0x00, 0x6e, 0x00, 0x00, 0x00, 0x02, 0x10, 0x00,
+		0x00, 0x00 };
+	uint8_t entity_short[ 5 ] = {
+		0x09, 0x00, 0x00, 0x00, 0x00 };
+	uint8_t pi_short[ 5 ] = {
+		0x0a, 0x00, 0x00, 0x00, 0x00 };
+	uint8_t entity_gt[ 11 ] = {
+		0x09, 0x00, 0x00, 0x02, 0x00, 0x67, 0x00, 0x74,
+		0x00, 0x00, 0x00 };
+	uint8_t name_empty[ 8 ] = {
+		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+	uint8_t pi_no_offsets[ 3 ] = {
+		0x0a, 0x00, 0x00 };
+	uint8_t pi_bad_data[ 20 ] = {
+		0x0a, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00,
+		0x00, 0x10, 0x00, 0x00 };
+	uint8_t end_of_file[ 1 ] = {
+		0x00 };
+#if defined( HAVE_FWEVT_TEST_MEMORY )
+	uint8_t pi_target[ 23 ] = {
+		0x0a, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0x00, 0x01, 0x00, 0x70, 0x00, 0x00,
+		0x00, 0x0b, 0x01, 0x00, 0x78, 0x00, 0x00 };
+#endif
+	uint8_t substitution[ 4 ] = {
+		0x0e, 0x00, 0x00, 0x00 };
+
+	libcerror_error_t *error              = NULL;
+	libfwevt_xml_document_t *xml_document = NULL;
+	libfwevt_xml_tag_t *xml_tag           = NULL;
+	libfwevt_xml_token_t *xml_token       = NULL;
+	size_t template_value_offset          = 0;
+	uint32_t name_size                    = 0;
+#if defined( HAVE_FWEVT_TEST_MEMORY )
+	int test_number                       = 0;
+#endif
+	int result                            = 0;
+
+	/* Initialize test
+	 */
+	result = libfwevt_xml_document_initialize(
+	          &xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_token_initialize(
+	          &xml_token,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_tag_initialize(
+	          &xml_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Attribute data smaller than the name offset
+	 */
+	xml_token->type = LIBFWEVT_XML_TOKEN_ATTRIBUTE;
+
+	result = libfwevt_xml_document_read_attribute(
+	          (libfwevt_internal_xml_document_t *) xml_document,
+	          xml_token,
+	          attribute_short,
+	          3,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          LIBFWEVT_XML_DOCUMENT_READ_FLAG_HAS_DATA_OFFSETS,
+	          NULL,
+	          xml_tag,
+	          0,
+	          0,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = fwevt_test_xml_document_reset_xml_tag(
+	          &xml_tag );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Attribute data that ends in the name offset
+	 */
+	xml_token->type = LIBFWEVT_XML_TOKEN_ATTRIBUTE;
+
+	result = libfwevt_xml_document_read_attribute(
+	          (libfwevt_internal_xml_document_t *) xml_document,
+	          xml_token,
+	          attribute_no_offset,
+	          5,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          LIBFWEVT_XML_DOCUMENT_READ_FLAG_HAS_DATA_OFFSETS,
+	          NULL,
+	          xml_tag,
+	          0,
+	          0,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = fwevt_test_xml_document_reset_xml_tag(
+	          &xml_tag );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Attribute with an invalid value token
+	 */
+	xml_token->type = LIBFWEVT_XML_TOKEN_ATTRIBUTE;
+
+	result = libfwevt_xml_document_read_attribute(
+	          (libfwevt_internal_xml_document_t *) xml_document,
+	          xml_token,
+	          attribute_bad_value,
+	          12,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          0,
+	          NULL,
+	          xml_tag,
+	          0,
+	          0,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = fwevt_test_xml_document_reset_xml_tag(
+	          &xml_tag );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Element that ends before the attribute list
+	 */
+	xml_token->type = LIBFWEVT_XML_TOKEN_OPEN_START_ELEMENT_TAG | LIBFWEVT_XML_TOKEN_FLAG_HAS_MORE_DATA;
+
+	result = libfwevt_xml_document_read_element(
+	          (libfwevt_internal_xml_document_t *) xml_document,
+	          xml_token,
+	          element_no_attributes,
+	          17,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          0,
+	          NULL,
+	          xml_tag,
+	          0,
+	          0,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Element that ends in the name offset
+	 */
+	xml_token->type = LIBFWEVT_XML_TOKEN_OPEN_START_ELEMENT_TAG;
+
+	result = libfwevt_xml_document_read_element(
+	          (libfwevt_internal_xml_document_t *) xml_document,
+	          xml_token,
+	          element_no_name_offset,
+	          9,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          LIBFWEVT_XML_DOCUMENT_READ_FLAG_HAS_DATA_OFFSETS,
+	          NULL,
+	          xml_tag,
+	          0,
+	          0,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = fwevt_test_xml_document_reset_xml_tag(
+	          &xml_tag );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Element with an invalid token after the name
+	 */
+	xml_token->type = LIBFWEVT_XML_TOKEN_OPEN_START_ELEMENT_TAG;
+
+	result = libfwevt_xml_document_read_element(
+	          (libfwevt_internal_xml_document_t *) xml_document,
+	          xml_token,
+	          element_bad_close,
+	          17,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          0,
+	          NULL,
+	          xml_tag,
+	          0,
+	          0,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = fwevt_test_xml_document_reset_xml_tag(
+	          &xml_tag );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Element with an invalid token in the content
+	 */
+	xml_token->type = LIBFWEVT_XML_TOKEN_OPEN_START_ELEMENT_TAG;
+
+	result = libfwevt_xml_document_read_element(
+	          (libfwevt_internal_xml_document_t *) xml_document,
+	          xml_token,
+	          element_bad_child,
+	          18,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          0,
+	          NULL,
+	          xml_tag,
+	          0,
+	          0,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = fwevt_test_xml_document_reset_xml_tag(
+	          &xml_tag );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Entity reference that ends in the name offset
+	 */
+	xml_token->type = LIBFWEVT_XML_TOKEN_ENTITY_REFERENCE;
+
+	result = libfwevt_xml_document_read_entity_reference(
+	          (libfwevt_internal_xml_document_t *) xml_document,
+	          xml_token,
+	          entity_short,
+	          5,
+	          0,
+	          LIBFWEVT_XML_DOCUMENT_READ_FLAG_HAS_DATA_OFFSETS,
+	          xml_tag,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = fwevt_test_xml_document_reset_xml_tag(
+	          &xml_tag );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* PI target that ends in the name offset
+	 */
+	xml_token->type = LIBFWEVT_XML_TOKEN_PI_TARGET;
+
+	result = libfwevt_xml_document_read_pi_target(
+	          (libfwevt_internal_xml_document_t *) xml_document,
+	          xml_token,
+	          pi_short,
+	          5,
+	          0,
+	          LIBFWEVT_XML_DOCUMENT_READ_FLAG_HAS_DATA_OFFSETS,
+	          xml_tag,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = fwevt_test_xml_document_reset_xml_tag(
+	          &xml_tag );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_tag_set_value_type(
+	          xml_tag,
+	          LIBFWEVT_VALUE_TYPE_UNSIGNED_INTEGER_32BIT,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Entity reference in an XML tag that has a value of another type
+	 */
+	xml_token->type = LIBFWEVT_XML_TOKEN_ENTITY_REFERENCE;
+
+	result = libfwevt_xml_document_read_entity_reference(
+	          (libfwevt_internal_xml_document_t *) xml_document,
+	          xml_token,
+	          entity_gt,
+	          11,
+	          0,
+	          0,
+	          xml_tag,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = fwevt_test_xml_document_reset_xml_tag(
+	          &xml_tag );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Name without characters
+	 */
+	result = libfwevt_xml_document_read_name(
+	          (libfwevt_internal_xml_document_t *) xml_document,
+	          name_empty,
+	          8,
+	          0,
+	          0,
+	          &name_size,
+	          xml_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = fwevt_test_xml_document_reset_xml_tag(
+	          &xml_tag );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* PI target without data offsets that is too small
+	 */
+	xml_token->type = LIBFWEVT_XML_TOKEN_PI_TARGET;
+
+	result = libfwevt_xml_document_read_pi_target(
+	          (libfwevt_internal_xml_document_t *) xml_document,
+	          xml_token,
+	          pi_no_offsets,
+	          3,
+	          0,
+	          0,
+	          xml_tag,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = fwevt_test_xml_document_reset_xml_tag(
+	          &xml_tag );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* PI target followed by an invalid token
+	 */
+	xml_token->type = LIBFWEVT_XML_TOKEN_PI_TARGET;
+
+	result = libfwevt_xml_document_read_pi_target(
+	          (libfwevt_internal_xml_document_t *) xml_document,
+	          xml_token,
+	          pi_bad_data,
+	          20,
+	          0,
+	          LIBFWEVT_XML_DOCUMENT_READ_FLAG_HAS_DATA_OFFSETS,
+	          xml_tag,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Data that only contains the end of file token
+	 */
+	result = libfwevt_xml_document_read(
+	          xml_document,
+	          end_of_file,
+	          1,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          0,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = fwevt_test_xml_document_reset_xml_tag(
+	          &xml_tag );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+#if defined( HAVE_FWEVT_TEST_MEMORY )
+
+	/* Read PI targets until resizing the elements array fails
+	 */
+	xml_token->type = LIBFWEVT_XML_TOKEN_PI_TARGET;
+
+	for( test_number = 0;
+	     test_number < 64;
+	     test_number++ )
+	{
+		fwevt_test_realloc_attempts_before_fail = 0;
+
+		result = libfwevt_xml_document_read_pi_target(
+		          (libfwevt_internal_xml_document_t *) xml_document,
+		          xml_token,
+		          pi_target,
+		          23,
+		          0,
+		          LIBFWEVT_XML_DOCUMENT_READ_FLAG_HAS_DATA_OFFSETS,
+		          xml_tag,
+		          LIBUNA_CODEPAGE_WINDOWS_1252,
+		          &error );
+
+		if( fwevt_test_realloc_attempts_before_fail == -1 )
+		{
+			break;
+		}
+		fwevt_test_realloc_attempts_before_fail = -1;
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+	}
+	/* The injected failure does not occur if the memory function cannot be replaced
+	 */
+	if( test_number < 64 )
+	{
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		FWEVT_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+
+#endif /* defined( HAVE_FWEVT_TEST_MEMORY ) */
+
+	/* Invalid arguments of the optional substitution reader
+	 */
+	xml_token->type = LIBFWEVT_XML_TOKEN_OPTIONAL_SUBSTITUTION;
+
+	result = libfwevt_xml_document_read_optional_substitution(
+	          NULL,
+	          xml_token,
+	          substitution,
+	          4,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          0,
+	          NULL,
+	          &template_value_offset,
+	          xml_tag,
+	          0,
+	          0,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_xml_document_read_optional_substitution(
+	          (libfwevt_internal_xml_document_t *) xml_document,
+	          NULL,
+	          substitution,
+	          4,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          0,
+	          NULL,
+	          &template_value_offset,
+	          xml_tag,
+	          0,
+	          0,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_xml_document_read_optional_substitution(
+	          (libfwevt_internal_xml_document_t *) xml_document,
+	          xml_token,
+	          NULL,
+	          4,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          0,
+	          NULL,
+	          &template_value_offset,
+	          xml_tag,
+	          0,
+	          0,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_xml_document_read_optional_substitution(
+	          (libfwevt_internal_xml_document_t *) xml_document,
+	          xml_token,
+	          substitution,
+	          (size_t) SSIZE_MAX + 1,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          0,
+	          NULL,
+	          &template_value_offset,
+	          xml_tag,
+	          0,
+	          0,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_xml_document_read_optional_substitution(
+	          (libfwevt_internal_xml_document_t *) xml_document,
+	          xml_token,
+	          substitution,
+	          4,
+	          4,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          0,
+	          NULL,
+	          &template_value_offset,
+	          xml_tag,
+	          0,
+	          0,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_xml_document_read_optional_substitution(
+	          (libfwevt_internal_xml_document_t *) xml_document,
+	          xml_token,
+	          substitution,
+	          3,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          0,
+	          NULL,
+	          &template_value_offset,
+	          xml_tag,
+	          0,
+	          0,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	xml_token->type = LIBFWEVT_XML_TOKEN_VALUE;
+
+	result = libfwevt_xml_document_read_optional_substitution(
+	          (libfwevt_internal_xml_document_t *) xml_document,
+	          xml_token,
+	          substitution,
+	          4,
+	          0,
+	          LIBUNA_CODEPAGE_WINDOWS_1252,
+	          0,
+	          NULL,
+	          &template_value_offset,
+	          xml_tag,
+	          0,
+	          0,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libfwevt_internal_xml_tag_free(
+	          (libfwevt_internal_xml_tag_t **) &xml_tag,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_token_free(
+	          &xml_token,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_document_free(
+	          &xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+#if defined( HAVE_FWEVT_TEST_MEMORY )
+	fwevt_test_realloc_attempts_before_fail = -1;
+
+#endif
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( xml_tag != NULL )
+	{
+		libfwevt_internal_xml_tag_free(
+		 (libfwevt_internal_xml_tag_t **) &xml_tag,
+		 NULL );
+	}
+	if( xml_token != NULL )
+	{
+		libfwevt_xml_token_free(
+		 &xml_token,
+		 NULL );
+	}
+	if( xml_document != NULL )
+	{
+		libfwevt_xml_document_free(
+		 &xml_document,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#endif /* defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT ) */
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -6281,6 +8670,26 @@ int main(
 	 "libfwevt_xml_document_read_template_instance_maximum_recursions",
 	 fwevt_test_xml_document_read_template_instance_maximum_recursions );
 
+	FWEVT_TEST_RUN(
+	 "libfwevt_xml_document_read_values",
+	 fwevt_test_xml_document_read_values );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_xml_document_read_damaged_data",
+	 fwevt_test_xml_document_read_damaged_data );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_xml_document_read_array_values",
+	 fwevt_test_xml_document_read_array_values );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_xml_document_read_template_definitions",
+	 fwevt_test_xml_document_read_template_definitions );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_xml_document_read_invalid_content",
+	 fwevt_test_xml_document_read_invalid_content );
+
 #if defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT )
 
 	FWEVT_TEST_RUN(
@@ -6294,6 +8703,22 @@ int main(
 	FWEVT_TEST_RUN(
 	 "libfwevt_xml_document_internal_element_and_fragment",
 	 fwevt_test_xml_document_internal_element_and_fragment );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_xml_document_read_character_reference_errors",
+	 fwevt_test_xml_document_read_character_reference_errors );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_xml_document_internal_truncated_data",
+	 fwevt_test_xml_document_internal_truncated_data );
+
+#if defined( HAVE_FWEVT_TEST_MEMORY )
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_xml_document_memory_failures",
+	 fwevt_test_xml_document_memory_failures );
+
+#endif /* defined( HAVE_FWEVT_TEST_MEMORY ) */
 
 	/* TODO: add tests for libfwevt_xml_document_read_attribute */
 

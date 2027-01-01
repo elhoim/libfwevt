@@ -22,6 +22,7 @@
 #include <common.h>
 #include <byte_stream.h>
 #include <file_stream.h>
+#include <memory.h>
 #include <types.h>
 
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )
@@ -1487,6 +1488,478 @@ on_error:
 	return( 0 );
 }
 
+#if defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT )
+
+/* Tests the template functions with inconsistent template values
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_template_inconsistent_values(
+     void )
+{
+	libcerror_error_t *error                        = NULL;
+	libfwevt_internal_template_t *internal_template = NULL;
+	libfwevt_template_t *wevt_template              = NULL;
+	libfwevt_xml_document_t *xml_document           = NULL;
+	uint32_t template_size                          = 0;
+	int result                                      = 0;
+
+	result = libfwevt_xml_document_initialize(
+	          &xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_template_initialize(
+	          &wevt_template,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_template_set_data(
+	          wevt_template,
+	          fwevt_test_template_data1,
+	          268,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	internal_template = (libfwevt_internal_template_t *) wevt_template;
+
+	template_size = internal_template->size;
+
+	/* Test template size larger than the data
+	 */
+	internal_template->size = 269;
+
+	result = libfwevt_template_read_xml_document(
+	          wevt_template,
+	          xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_template_read_template_items(
+	          internal_template,
+	          internal_template->data,
+	          268,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	internal_template->size = template_size;
+
+	/* Test template items offset before the template
+	 */
+	internal_template->offset                = 100;
+	internal_template->template_items_offset = 50;
+
+	result = libfwevt_template_read_xml_document(
+	          wevt_template,
+	          xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	internal_template->offset = 0;
+
+	/* Test template items offset inside the template header
+	 */
+	internal_template->template_items_offset = 20;
+
+	result = libfwevt_template_read_xml_document(
+	          wevt_template,
+	          xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test a template without a binary XML document
+	 */
+	internal_template->template_items_offset = 40;
+
+	result = libfwevt_template_read_xml_document(
+	          wevt_template,
+	          xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libfwevt_template_free(
+	          &wevt_template,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_xml_document_free(
+	          &xml_document,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( wevt_template != NULL )
+	{
+		libfwevt_template_free(
+		 &wevt_template,
+		 NULL );
+	}
+	if( xml_document != NULL )
+	{
+		libfwevt_xml_document_free(
+		 &xml_document,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#if defined( HAVE_FWEVT_TEST_MEMORY )
+
+/* Tests setting the template data and reading the template items with memory allocation functions failing
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_template_memory_failures(
+     void )
+{
+	int *attempts_before_fail[]        = {
+#if defined( OPTIMIZATION_DISABLED )
+		&fwevt_test_memcpy_attempts_before_fail,
+		&fwevt_test_memset_attempts_before_fail,
+#endif
+		&fwevt_test_malloc_attempts_before_fail,
+		&fwevt_test_realloc_attempts_before_fail };
+
+	libcerror_error_t *error           = NULL;
+	libfwevt_template_t *wevt_template = NULL;
+	int function_index                 = 0;
+	int has_failed                     = 0;
+	int number_of_functions            = (int) ( sizeof( attempts_before_fail ) / sizeof( int * ) );
+	int result                         = 0;
+	int test_number                    = 0;
+
+	for( function_index = 0;
+	     function_index < number_of_functions;
+	     function_index++ )
+	{
+		test_number = 0;
+
+		do
+		{
+			result = libfwevt_template_initialize(
+			          &wevt_template,
+			          &error );
+
+			FWEVT_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+
+			*( attempts_before_fail[ function_index ] ) = test_number++;
+
+			result = libfwevt_template_set_data(
+			          wevt_template,
+			          fwevt_test_template_data1,
+			          268,
+			          &error );
+
+			has_failed = ( *( attempts_before_fail[ function_index ] ) == -1 );
+
+			*( attempts_before_fail[ function_index ] ) = -1;
+
+			if( has_failed != 0 )
+			{
+				FWEVT_TEST_ASSERT_EQUAL_INT(
+				 "result",
+				 result,
+				 -1 );
+
+				FWEVT_TEST_ASSERT_IS_NOT_NULL(
+				 "error",
+				 error );
+
+				libcerror_error_free(
+				 &error );
+			}
+			else
+			{
+				FWEVT_TEST_ASSERT_EQUAL_INT(
+				 "result",
+				 result,
+				 1 );
+
+				FWEVT_TEST_ASSERT_IS_NULL(
+				 "error",
+				 error );
+			}
+			result = libfwevt_template_free(
+			          &wevt_template,
+			          &error );
+
+			FWEVT_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+		}
+		while( has_failed != 0 );
+	}
+	/* Test reading the template items until resizing the items or the values
+	 * array fails, the items are appended to those that were read before
+	 */
+	for( function_index = 0;
+	     function_index < 2;
+	     function_index++ )
+	{
+		result = libfwevt_template_initialize(
+		          &wevt_template,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		result = libfwevt_template_set_data(
+		          wevt_template,
+		          fwevt_test_template_data1,
+		          268,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		for( test_number = 0;
+		     test_number < 64;
+		     test_number++ )
+		{
+			fwevt_test_realloc_attempts_before_fail = function_index;
+
+			result = libfwevt_template_read_template_items(
+			          (libfwevt_internal_template_t *) wevt_template,
+			          fwevt_test_template_data1,
+			          268,
+			          &error );
+
+			if( fwevt_test_realloc_attempts_before_fail == -1 )
+			{
+				break;
+			}
+			fwevt_test_realloc_attempts_before_fail = -1;
+
+			FWEVT_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+		}
+		/* The injected failure does not occur if the memory function cannot be replaced
+		 */
+		if( test_number < 64 )
+		{
+			FWEVT_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			FWEVT_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+		result = libfwevt_template_free(
+		          &wevt_template,
+		          &error );
+
+		FWEVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+	}
+	return( 1 );
+
+on_error:
+	for( function_index = 0;
+	     function_index < number_of_functions;
+	     function_index++ )
+	{
+		*( attempts_before_fail[ function_index ] ) = -1;
+	}
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( wevt_template != NULL )
+	{
+		libfwevt_template_free(
+		 &wevt_template,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#endif /* defined( HAVE_FWEVT_TEST_MEMORY ) */
+
+/* Tests the libfwevt_template_read function with a template that is larger than the maximum size
+ * Returns 1 if successful or 0 if not
+ */
+int fwevt_test_template_read_maximum_size(
+     void )
+{
+	uint8_t data[ 40 ];
+
+	libcerror_error_t *error           = NULL;
+	libfwevt_template_t *wevt_template = NULL;
+	int result                         = 0;
+
+	/* The template has no descriptors and no template items, so only the
+	 * header is read before the size is checked against the maximum
+	 */
+	memory_set(
+	 data,
+	 0,
+	 40 );
+
+	memory_copy(
+	 data,
+	 "TEMP",
+	 4 );
+
+	byte_stream_copy_from_uint32_little_endian(
+	 &( data[ 4 ] ),
+	 (uint32_t) ( MEMORY_MAXIMUM_ALLOCATION_SIZE + 1 ) );
+
+	result = libfwevt_template_initialize(
+	          &wevt_template,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfwevt_template_read(
+	          wevt_template,
+	          data,
+	          (size_t) MEMORY_MAXIMUM_ALLOCATION_SIZE + 1,
+	          0,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	FWEVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libfwevt_template_free(
+	          &wevt_template,
+	          &error );
+
+	FWEVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( wevt_template != NULL )
+	{
+		libfwevt_template_free(
+		 &wevt_template,
+		 NULL );
+	}
+	return( 0 );
+}
+
+#endif /* defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT ) */
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -1537,6 +2010,26 @@ int main(
 	FWEVT_TEST_RUN(
 	 "libfwevt_template_read_xml_document",
 	 fwevt_test_template_read_xml_document );
+
+#if defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT )
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_template_inconsistent_values",
+	 fwevt_test_template_inconsistent_values );
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_template_read_maximum_size",
+	 fwevt_test_template_read_maximum_size );
+
+#endif /* defined( __GNUC__ ) && !defined( LIBFWEVT_DLL_IMPORT ) */
+
+#if defined( HAVE_FWEVT_TEST_MEMORY )
+
+	FWEVT_TEST_RUN(
+	 "libfwevt_template_memory_failures",
+	 fwevt_test_template_memory_failures );
+
+#endif /* defined( HAVE_FWEVT_TEST_MEMORY ) */
 
 	FWEVT_TEST_RUN(
 	 "libfwevt_template_set_ascii_codepage",
